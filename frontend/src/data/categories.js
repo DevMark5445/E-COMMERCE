@@ -7,12 +7,12 @@ export const categories = [
   {
     id: "cement",
     name: "Cement & Building Materials",
-    image: "/images/categories/cat-cement.png",
+    image: "/images/categories/category_cement.jpg",
   },
   {
     id: "power-tools",
     name: "Power Tools",
-    image: "/images/categories/cat-power-tools.png",
+    image: "/images/categories/category_power_tools.jpg",
   },
   {
     id: "plumbing",

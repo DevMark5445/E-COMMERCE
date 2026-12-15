@@ -13,7 +13,7 @@ export const products = [
     discount: 15,
     price: "KSh 670",
     oldPrice: "KSh 790",
-    image: "/images/products/prod-cement-50kg.png",
+    image: "/images/products/product_cement_bag.jpg",
   },
   {
     id: "ingco-drill-750w",
