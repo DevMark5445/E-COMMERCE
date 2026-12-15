@@ -58,7 +58,7 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
   return (
     <>
       <header className="sticky top-0 z-50 bg-[#071a3a] text-white shadow-[0_4px_20px_rgba(7,26,58,0.24)]">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full items-center gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
           <NavLink
             to="/"
             className="flex shrink-0 items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
@@ -66,7 +66,7 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#f7941d] text-[#071a3a]">
               <ShoppingBagIcon aria-hidden="true" className="h-6 w-6" />
             </span>
-            <span className="hidden text-xl font-extrabold tracking-tight sm:block">
+            <span className="hidden text-xl font-extrabold tracking-tight lg:block">
               Shop<span className="text-[#f7941d]">Hub</span>
             </span>
           </NavLink>
@@ -74,7 +74,7 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
           <form
             role="search"
             onSubmit={handleSearch}
-            className="mx-auto flex w-full max-w-xl items-center rounded-full bg-white p-1 shadow-inner"
+            className="mx-auto flex min-w-0 flex-1 items-center rounded-full bg-white p-1 shadow-inner lg:max-w-xl"
           >
             <label htmlFor="site-search" className="sr-only">
               Search products
@@ -96,8 +96,8 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
             </button>
           </form>
 
-          <div className="hidden items-center gap-1 md:flex">
-            {NAV_ITEMS.slice(2).map(({ to, label, icon: Icon, end, badge }) => {
+          <div className="hidden shrink-0 items-center gap-1 md:flex">
+            {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
               const count = badge ? counts[badge] : 0;
               return (
                 <NavLink
@@ -106,7 +106,7 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
                   end={end}
                   aria-label={count ? `${label}, ${count} items` : label}
                   className={({ isActive }) =>
-                    `group relative flex h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors ${
+                    `group relative flex h-11 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold transition-colors lg:px-3 ${
                       isActive
                         ? "bg-white/10 text-[#f7941d]"
                         : "text-white hover:bg-white/10 hover:text-[#f7941d]"
@@ -122,7 +122,7 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
                         />
                         <Badge count={count} />
                       </span>
-                      <span>{label}</span>
+                      <span className="hidden lg:inline">{label}</span>
                     </>
                   )}
                 </NavLink>
@@ -146,36 +146,6 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
           </button>
         </div>
 
-        <nav aria-label="Primary" className="hidden border-t border-white/10 md:block">
-          <ul className="mx-auto flex max-w-7xl items-center gap-1 px-4 sm:px-6 lg:px-8">
-            {NAV_ITEMS.slice(0, 2).map(({ to, label, icon: Icon, end }) => (
-              <li key={to}>
-                <NavLink
-                  to={to}
-                  end={end}
-                  className={({ isActive }) =>
-                    `group flex items-center gap-2 rounded-md px-4 py-3 text-sm font-bold transition-colors ${
-                      isActive
-                        ? "text-[#f7941d]"
-                        : "text-slate-200 hover:bg-white/10 hover:text-white"
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <Icon
-                        aria-hidden="true"
-                        className={`h-5 w-5 ${isActive ? "nav-icon-pop" : ""}`}
-                      />
-                      <span>{label}</span>
-                    </>
-                  )}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
       </header>
 
       <nav
@@ -186,7 +156,7 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
           isMenuOpen ? "pointer-events-auto translate-x-0" : "pointer-events-none translate-x-full"
         }`}
       >
-        <div className="mx-auto flex min-h-full max-w-lg flex-col" inert={!isMenuOpen ? "" : undefined}>
+        <div className="mx-auto flex min-h-full w-full flex-col" inert={!isMenuOpen ? "" : undefined}>
           <div className="flex items-center justify-between">
             <NavLink
               to="/"
