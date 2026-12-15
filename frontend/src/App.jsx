@@ -1,11 +1,12 @@
 import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom'
-import Navbar from './components/NavBar.jsx'
+import Header from './components/Header'
+import Home from './pages/Home'
+import { CartProvider } from './context/CartContext'
 import './App.css'
 
 const Router = window.location.protocol === 'file:' ? HashRouter : BrowserRouter
 
 const pages = [
-  { path: '/', title: 'Welcome to ShopHub', description: 'Discover products chosen for you.' },
   { path: '/shop', title: 'Shop', description: 'Browse our latest products and collections.' },
   { path: '/cart', title: 'Your Cart', description: 'Review the items you are ready to purchase.' },
   { path: '/wishlist', title: 'Your Wishlist', description: 'Keep track of products you love.' },
@@ -23,19 +24,22 @@ function Page({ title, description }) {
 
 function App() {
   return (
-    <Router>
-      <Navbar />
-      <Routes>
-        {pages.map(({ path, title, description }) => (
-          <Route
-            key={path}
-            path={path}
-            element={<Page title={title} description={description} />}
-          />
-        ))}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Router>
+    <CartProvider>
+      <Router>
+        <Header />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          {pages.map(({ path, title, description }) => (
+            <Route
+              key={path}
+              path={path}
+              element={<Page title={title} description={description} />}
+            />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Router>
+    </CartProvider>
   )
 }
 

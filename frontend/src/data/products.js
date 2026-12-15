@@ -1,0 +1,42 @@
+export const products = [
+  {
+    id: "dulux-matt-20l",
+    name: "Dulux Matt Emulsion Paint 20L",
+    discount: 20,
+    price: "KSh 6,499",
+    oldPrice: "KSh 8,100",
+    image: "/images/prod-dulux-20l.png",
+  },
+  {
+    id: "dangote-cement-50kg",
+    name: "Dangote Cement 50KG",
+    discount: 15,
+    price: "KSh 670",
+    oldPrice: "KSh 790",
+    image: "/images/prod-cement-50kg.png",
+  },
+  {
+    id: "ingco-drill-750w",
+    name: "Ingco Impact Drill 750W",
+    discount: 25,
+    price: "KSh 3,999",
+    oldPrice: "KSh 5,300",
+    image: "/images/prod-drill-750w.png",
+  },
+  {
+    id: "mk-switch-1gang",
+    name: "MK Switch 1 Gang",
+    discount: 30,
+    price: "KSh 250",
+    oldPrice: "KSh 360",
+    image: "/images/prod-switch-1gang.png",
+  },
+  {
+    id: "pvc-pipes-2-inch",
+    name: 'PVC Pipes 2"',
+    discount: 18,
+    price: "KSh 450",
+    oldPrice: "KSh 550",
+    image: "/images/prod-pvc-pipes.png",
+  },
+]

@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
+  Bars3Icon,
+  HeartIcon,
   HomeIcon,
+  MagnifyingGlassIcon,
   ShoppingBagIcon,
   ShoppingCartIcon,
-  HeartIcon,
   UserIcon,
-  MagnifyingGlassIcon,
-  Bars3Icon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
+import { useCart } from "../context/CartContext";
+import SafeImage from "./SafeImage";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", icon: HomeIcon, end: true },
@@ -21,6 +23,7 @@ const NAV_ITEMS = [
 
 function Badge({ count }) {
   if (!count) return null;
+
   return (
     <span
       key={count}
@@ -32,10 +35,11 @@ function Badge({ count }) {
   );
 }
 
-export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
+export default function Header({ wishlistCount = 0 }) {
   const [search, setSearch] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const { count: cartCount } = useCart();
   const counts = { cart: cartCount, wishlist: wishlistCount };
 
   useEffect(() => {
@@ -63,11 +67,19 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
             to="/"
             className="flex shrink-0 items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#f7941d] text-[#071a3a]">
-              <ShoppingBagIcon aria-hidden="true" className="h-6 w-6" />
-            </span>
-            <span className="hidden text-xl font-extrabold tracking-tight lg:block">
-              Shop<span className="text-[#f7941d]">Hub</span>
+            <SafeImage
+              src="/images/logo.png"
+              alt="BuildRight Hardware"
+              width={48}
+              height={48}
+              className="h-10 w-10 object-contain"
+              fallbackClassName="h-10 w-10 rounded-xl"
+            />
+            <span className="hidden leading-tight lg:block">
+              <span className="block text-lg font-extrabold tracking-tight text-white">
+                BuildRight
+              </span>
+              <span className="block text-sm font-bold text-[#f7941d]">Hardware</span>
             </span>
           </NavLink>
 
@@ -145,7 +157,6 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
             )}
           </button>
         </div>
-
       </header>
 
       <nav
@@ -153,21 +164,34 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
         aria-label="Mobile menu"
         aria-hidden={!isMenuOpen}
         className={`fixed inset-0 z-[60] overflow-y-auto bg-[#071a3a] px-4 pb-[env(safe-area-inset-bottom)] pt-4 text-white transition-transform duration-300 ease-in-out motion-reduce:transition-none md:hidden ${
-          isMenuOpen ? "pointer-events-auto translate-x-0" : "pointer-events-none translate-x-full"
+          isMenuOpen
+            ? "pointer-events-auto translate-x-0"
+            : "pointer-events-none translate-x-full"
         }`}
       >
-        <div className="mx-auto flex min-h-full w-full flex-col" inert={!isMenuOpen ? "" : undefined}>
+        <div
+          className="mx-auto flex min-h-full w-full flex-col"
+          inert={!isMenuOpen ? "" : undefined}
+        >
           <div className="flex items-center justify-between">
             <NavLink
               to="/"
               onClick={() => setIsMenuOpen(false)}
               className="flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
             >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#f7941d] text-[#071a3a]">
-                <ShoppingBagIcon aria-hidden="true" className="h-6 w-6" />
-              </span>
-              <span className="text-xl font-extrabold tracking-tight">
-                Shop<span className="text-[#f7941d]">Hub</span>
+              <SafeImage
+                src="/images/logo.png"
+                alt="BuildRight Hardware"
+                width={48}
+                height={48}
+                className="h-10 w-10 object-contain"
+                fallbackClassName="h-10 w-10 rounded-xl"
+              />
+              <span className="leading-tight">
+                <span className="block text-lg font-extrabold tracking-tight text-white">
+                  BuildRight
+                </span>
+                <span className="block text-sm font-bold text-[#f7941d]">Hardware</span>
               </span>
             </NavLink>
 
@@ -217,44 +241,6 @@ export default function Navbar({ cartCount = 0, wishlistCount = 0 }) {
             })}
           </ul>
         </div>
-      </nav>
-
-      <nav
-        aria-label="Mobile"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#071a3a] pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(7,26,58,0.24)] md:hidden"
-      >
-        <ul className="grid grid-cols-5">
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
-            const count = badge ? counts[badge] : 0;
-            return (
-              <li key={to}>
-                <NavLink
-                  to={to}
-                  end={end}
-                  aria-label={count ? `${label}, ${count} items` : label}
-                  className={({ isActive }) =>
-                    `group flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] font-bold transition-colors ${
-                      isActive ? "text-[#f7941d]" : "text-slate-200 hover:text-white"
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span className="relative">
-                        <Icon
-                          aria-hidden="true"
-                          className={`h-6 w-6 ${isActive ? "nav-icon-pop" : ""}`}
-                        />
-                        <Badge count={count} />
-                      </span>
-                      <span>{label}</span>
-                    </>
-                  )}
-                </NavLink>
-              </li>
-            );
-          })}
-        </ul>
       </nav>
     </>
   );
