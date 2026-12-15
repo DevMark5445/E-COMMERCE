@@ -1,14 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
-  Bars3Icon,
   HeartIcon,
   HomeIcon,
   MagnifyingGlassIcon,
   ShoppingBagIcon,
   ShoppingCartIcon,
   UserIcon,
-  XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { useCart } from "../context/CartContext";
 import SafeImage from "./SafeImage";
@@ -37,21 +35,9 @@ function Badge({ count }) {
 
 export default function Header({ wishlistCount = 0 }) {
   const [search, setSearch] = useState("");
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
   const { count: cartCount } = useCart();
   const counts = { cart: cartCount, wishlist: wishlistCount };
-
-  useEffect(() => {
-    if (!isMenuOpen) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isMenuOpen]);
 
   function handleSearch(event) {
     event.preventDefault();
@@ -142,70 +128,10 @@ export default function Header({ wishlistCount = 0 }) {
             })}
           </div>
 
-          <button
-            type="button"
-            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
-          >
-            {isMenuOpen ? (
-              <XMarkIcon aria-hidden="true" className="h-6 w-6" />
-            ) : (
-              <Bars3Icon aria-hidden="true" className="h-6 w-6" />
-            )}
-          </button>
         </div>
-      </header>
 
-      <nav
-        id="mobile-navigation"
-        aria-label="Mobile menu"
-        aria-hidden={!isMenuOpen}
-        className={`fixed inset-0 z-[60] overflow-y-auto bg-[#071a3a] px-4 pb-[env(safe-area-inset-bottom)] pt-4 text-white transition-transform duration-300 ease-in-out motion-reduce:transition-none md:hidden ${
-          isMenuOpen
-            ? "pointer-events-auto translate-x-0"
-            : "pointer-events-none translate-x-full"
-        }`}
-      >
-        <div
-          className="mx-auto flex min-h-full w-full flex-col"
-          inert={!isMenuOpen ? "" : undefined}
-        >
-          <div className="flex items-center justify-between">
-            <NavLink
-              to="/"
-              onClick={() => setIsMenuOpen(false)}
-              className="flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
-            >
-              <SafeImage
-                src="/images/branding/logo.png"
-                alt="BuildRight Hardware"
-                width={48}
-                height={48}
-                className="h-10 w-10 object-contain"
-                fallbackClassName="h-10 w-10 rounded-xl"
-              />
-              <span className="leading-tight">
-                <span className="block text-lg font-extrabold tracking-tight text-white">
-                  BuildRight
-                </span>
-                <span className="block text-sm font-bold text-[#f7941d]">Hardware</span>
-              </span>
-            </NavLink>
-
-            <button
-              type="button"
-              aria-label="Close navigation menu"
-              onClick={() => setIsMenuOpen(false)}
-              className="grid h-11 w-11 place-items-center rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
-            >
-              <XMarkIcon aria-hidden="true" className="h-6 w-6" />
-            </button>
-          </div>
-
-          <ul className="flex flex-col gap-2 pt-10">
+        <nav aria-label="Mobile quick links" className="border-t border-white/10 md:hidden">
+          <ul className="grid grid-cols-5">
             {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
               const count = badge ? counts[badge] : 0;
               return (
@@ -214,11 +140,10 @@ export default function Header({ wishlistCount = 0 }) {
                     to={to}
                     end={end}
                     aria-label={count ? `${label}, ${count} items` : label}
-                    onClick={() => setIsMenuOpen(false)}
                     className={({ isActive }) =>
-                      `group flex items-center gap-4 rounded-2xl px-5 py-4 text-lg font-bold transition-colors ${
+                      `group flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[10px] font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f7941d] ${
                         isActive
-                          ? "bg-[#f7941d] text-[#071a3a]"
+                          ? "bg-white/10 text-[#f7941d]"
                           : "text-slate-200 hover:bg-white/10 hover:text-white"
                       }`
                     }
@@ -228,7 +153,7 @@ export default function Header({ wishlistCount = 0 }) {
                         <span className="relative">
                           <Icon
                             aria-hidden="true"
-                            className={`h-7 w-7 ${isActive ? "nav-icon-pop" : ""}`}
+                            className={`h-5 w-5 ${isActive ? "nav-icon-pop" : ""}`}
                           />
                           <Badge count={count} />
                         </span>
@@ -240,8 +165,9 @@ export default function Header({ wishlistCount = 0 }) {
               );
             })}
           </ul>
-        </div>
-      </nav>
+        </nav>
+      </header>
+
     </>
   );
 }
