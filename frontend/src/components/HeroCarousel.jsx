@@ -54,15 +54,15 @@ export default function HeroCarousel() {
             className="relative h-full w-full shrink-0"
           >
             <SafeImage
-              src="/images/hero-bg.jpg"
-              alt="Construction site with a building under development"
-              width={1600}
-              height={800}
-              className="absolute inset-0 h-full w-full object-cover object-right opacity-70"
-              fallbackClassName="absolute inset-0 h-full w-full"
+              src="/images/hero/pic1.jpg"
+              alt="Paint, drill, hard hat and cement products at a construction site"
+              width={768}
+              height={785}
+              className="absolute inset-y-0 left-[38%] h-full w-[62%] object-cover object-[center_58%]"
+              fallbackClassName="absolute inset-y-0 left-[38%] h-full w-[62%]"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-r from-[#051430] via-[#071a3a]/95 to-[#071a3a]/20"
+              className="absolute inset-0 bg-[#071a3a]"
               style={{ clipPath: "polygon(0 0, 68% 0, 48% 100%, 0 100%)" }}
             />
             <div className="relative z-10 flex h-full max-w-[62%] flex-col justify-center px-5 py-6 sm:px-8 lg:px-12">
@@ -84,14 +84,6 @@ export default function HeroCarousel() {
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
-            <SafeImage
-              src="/images/hero-products.png"
-              alt="Paint, drill, hard hat and cement products"
-              width={760}
-              height={520}
-              className="absolute bottom-0 right-0 z-[5] h-[72%] w-[48%] object-contain object-bottom drop-shadow-2xl sm:h-[82%]"
-              fallbackClassName="absolute bottom-5 right-5 z-[5] h-40 w-40 rounded-2xl"
-            />
           </article>
         ))}
       </div>

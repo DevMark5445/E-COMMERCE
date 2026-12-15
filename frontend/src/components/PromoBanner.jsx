@@ -13,7 +13,7 @@ export default function PromoBanner() {
         style={{ clipPath: "polygon(20% 0, 100% 0, 100% 100%, 0 100%)" }}
       />
       <SafeImage
-        src="/images/promo-bg.png"
+        src="/images/promotions/promo-bg.png"
         alt="Hard hat beside bricks"
         width={520}
         height={220}

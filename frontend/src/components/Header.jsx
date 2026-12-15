@@ -68,7 +68,7 @@ export default function Header({ wishlistCount = 0 }) {
             className="flex shrink-0 items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
           >
             <SafeImage
-              src="/images/logo.png"
+              src="/images/branding/logo.png"
               alt="BuildRight Hardware"
               width={48}
               height={48}
@@ -77,7 +77,7 @@ export default function Header({ wishlistCount = 0 }) {
             />
             <span className="hidden leading-tight lg:block">
               <span className="block text-lg font-extrabold tracking-tight text-white">
-                BuildRight
+                NGUYA'S
               </span>
               <span className="block text-sm font-bold text-[#f7941d]">Hardware</span>
             </span>
@@ -180,7 +180,7 @@ export default function Header({ wishlistCount = 0 }) {
               className="flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
             >
               <SafeImage
-                src="/images/logo.png"
+                src="/images/branding/logo.png"
                 alt="BuildRight Hardware"
                 width={48}
                 height={48}

@@ -5,7 +5,7 @@ export const products = [
     discount: 20,
     price: "KSh 6,499",
     oldPrice: "KSh 8,100",
-    image: "/images/prod-dulux-20l.png",
+    image: "/images/products/prod-dulux-20l.png",
   },
   {
     id: "dangote-cement-50kg",
@@ -13,7 +13,7 @@ export const products = [
     discount: 15,
     price: "KSh 670",
     oldPrice: "KSh 790",
-    image: "/images/prod-cement-50kg.png",
+    image: "/images/products/prod-cement-50kg.png",
   },
   {
     id: "ingco-drill-750w",
@@ -21,7 +21,7 @@ export const products = [
     discount: 25,
     price: "KSh 3,999",
     oldPrice: "KSh 5,300",
-    image: "/images/prod-drill-750w.png",
+    image: "/images/products/product_impact_drill.jpg",
   },
   {
     id: "mk-switch-1gang",
@@ -29,7 +29,7 @@ export const products = [
     discount: 30,
     price: "KSh 250",
     oldPrice: "KSh 360",
-    image: "/images/prod-switch-1gang.png",
+    image: "/images/products/prod-switch-1gang.png",
   },
   {
     id: "pvc-pipes-2-inch",
@@ -37,6 +37,6 @@ export const products = [
     discount: 18,
     price: "KSh 450",
     oldPrice: "KSh 550",
-    image: "/images/prod-pvc-pipes.png",
+    image: "/images/products/prod-pvc-pipes.png",
   },
 ]
