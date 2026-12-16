@@ -5,6 +5,9 @@ import ProductCard from "../components/ProductCard";
 import { categories } from "../data/categories";
 import { catalogProducts } from "../data/catalog";
 
+const horizontalRowClass =
+  "flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-1 py-2 scroll-smooth";
+
 export default function Shop() {
   const { categoryId = "", subcategoryId = "", typeId = "" } = useParams();
   const [searchParams] = useSearchParams();
@@ -134,45 +137,53 @@ export default function Shop() {
         </header>
 
         <section aria-label="Product categories">
-          <div className="mb-4 flex flex-wrap gap-2">
-            <CategoryFilter
-              label="All products"
-              active={!selectedCategory}
-              search={searchQuery}
-            />
-            {categories.map((item) => (
+          <nav
+            aria-label="Shop categories"
+            className="mb-4 flex gap-2 overflow-x-auto overscroll-x-contain pb-2"
+          >
+            <div className="flex w-max min-w-full gap-2">
               <CategoryFilter
-                key={item.id}
-                category={item.id}
-                label={item.name}
-                active={selectedCategory === item.id}
+                label="All products"
+                active={!selectedCategory}
                 search={searchQuery}
               />
-            ))}
-          </div>
-          {!selectedCategory && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {(search && matchingCategories.length ? matchingCategories : categories).map((item) => (
-                <CategoryCard key={item.id} category={item} />
+              {categories.map((item) => (
+                <CategoryFilter
+                  key={item.id}
+                  category={item.id}
+                  label={item.name}
+                  active={selectedCategory === item.id}
+                  search={searchQuery}
+                />
               ))}
             </div>
+          </nav>
+          {!selectedCategory && (
+            <ul aria-label="Product categories" className={horizontalRowClass}>
+              {(search && matchingCategories.length ? matchingCategories : categories).map((item) => (
+                <li key={item.id} className="w-[230px] shrink-0 snap-start">
+                  <CategoryCard category={item} />
+                </li>
+              ))}
+            </ul>
           )}
           {childGroups.length > 0 && (
             <section aria-labelledby="category-groups-heading" className="mt-6">
               <h2 id="category-groups-heading" className="mb-3 text-lg font-bold text-[#071a3a]">
                 {childGroupTitle}
               </h2>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul aria-label={childGroupTitle} className={horizontalRowClass}>
                 {childGroups.map((child) => (
-                  <SubcategoryCard
-                    key={child.id}
-                    category={category}
-                    subcategory={child}
-                    parentSubcategory={nestedGroups ? subcategory : undefined}
-                    active={typeId ? typeId === child.id : subcategoryId === child.id}
-                  />
+                  <li key={child.id} className="w-[260px] shrink-0 snap-start">
+                    <SubcategoryCard
+                      category={category}
+                      subcategory={child}
+                      parentSubcategory={nestedGroups ? subcategory : undefined}
+                      active={typeId ? typeId === child.id : subcategoryId === child.id}
+                    />
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
           {!selectedCategory && search && (matchingSubcategories.length > 0 || matchingTypes.length > 0) && (
@@ -183,23 +194,25 @@ export default function Shop() {
               >
                 Matching groups and paint types
               </h2>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul aria-label="Matching groups and paint types" className={horizontalRowClass}>
                 {matchingSubcategories.map(({ category: parent, subcategory: child }) => (
-                  <SubcategoryCard
-                    key={`${parent.id}-${child.id}`}
-                    category={parent}
-                    subcategory={child}
-                  />
+                  <li key={`${parent.id}-${child.id}`} className="w-[260px] shrink-0 snap-start">
+                    <SubcategoryCard
+                      category={parent}
+                      subcategory={child}
+                    />
+                  </li>
                 ))}
                 {matchingTypes.map(({ category: parent, subcategory: group, type: child }) => (
-                  <SubcategoryCard
-                    key={`${parent.id}-${group.id}-${child.id}`}
-                    category={parent}
-                    subcategory={child}
-                    parentSubcategory={group}
-                  />
+                  <li key={`${parent.id}-${group.id}-${child.id}`} className="w-[260px] shrink-0 snap-start">
+                    <SubcategoryCard
+                      category={parent}
+                      subcategory={child}
+                      parentSubcategory={group}
+                    />
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
         </section>
@@ -281,7 +294,7 @@ function CategoryFilter({ category = "", label, active, search = "" }) {
     <Link
       to={to}
       aria-current={active ? "page" : undefined}
-      className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] focus-visible:underline focus-visible:underline-offset-4 ${
+      className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] focus-visible:underline focus-visible:underline-offset-4 ${
         active
           ? "border-[#071a3a] bg-[#071a3a] text-white hover:border-[#f7941d] hover:bg-[#102a55] hover:text-white"
           : "border-slate-200 bg-white text-[#071a3a] hover:border-[#f7941d] hover:bg-[#fff7ed] hover:text-[#071a3a]"
