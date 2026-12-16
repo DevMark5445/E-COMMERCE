@@ -7,17 +7,26 @@ import SafeImage from "./SafeImage";
 export default function HeroCarousel() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const touchStart = useRef(null);
 
   const show = (index) => setActive((index + heroSlides.length) % heroSlides.length);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return undefined;
-    }
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => setReducedMotion(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", updateMotionPreference);
+    return () => mediaQuery.removeEventListener("change", updateMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    if (paused || reducedMotion) return undefined;
     const timer = window.setInterval(() => show(active + 1), 5000);
     return () => window.clearInterval(timer);
-  }, [active, paused]);
+  }, [active, paused, reducedMotion]);
 
   function handleKeyDown(event) {
     if (event.key === "ArrowLeft") show(active - 1);
@@ -39,6 +48,8 @@ export default function HeroCarousel() {
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
       onTouchStart={(event) => {
         touchStart.current = event.touches[0].clientX;
       }}
