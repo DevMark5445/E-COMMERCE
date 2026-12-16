@@ -12,10 +12,10 @@ export default function Home() {
   return (
     <>
       <main className="min-h-screen bg-[#f4f6fa] pb-24 md:pb-0">
-        <div className="mx-auto flex w-full max-w-screen-xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex w-full flex-col gap-6">
           <HeroCarousel />
 
-          <section aria-labelledby="categories-heading">
+          <section aria-labelledby="categories-heading" className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
             <SectionHeader
               icon={LayoutGrid}
               title="Shop by Category"
@@ -29,7 +29,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section aria-labelledby="trending-heading">
+          <section aria-labelledby="trending-heading" className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
             <SectionHeader
               icon={Flame}
               title="Trending Products"
@@ -43,7 +43,9 @@ export default function Home() {
             </div>
           </section>
 
-          <PromoBanner />
+          <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
+            <PromoBanner />
+          </div>
         </div>
       </main>
       <Footer />

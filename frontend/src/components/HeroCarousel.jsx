@@ -12,7 +12,9 @@ export default function HeroCarousel() {
   const show = (index) => setActive((index + heroSlides.length) % heroSlides.length);
 
   useEffect(() => {
-    if (paused) return undefined;
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
     const timer = window.setInterval(() => show(active + 1), 5000);
     return () => window.clearInterval(timer);
   }, [active, paused]);
@@ -41,7 +43,7 @@ export default function HeroCarousel() {
         touchStart.current = event.touches[0].clientX;
       }}
       onTouchEnd={handleTouchEnd}
-      className="relative h-[300px] overflow-hidden rounded-2xl bg-[#071a3a] shadow-[0_8px_24px_rgba(7,26,58,.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] sm:h-[340px] lg:h-[380px]"
+      className="relative h-[300px] w-full overflow-hidden bg-[#071a3a] shadow-[0_8px_24px_rgba(7,26,58,.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] sm:h-[340px] lg:h-[380px]"
     >
       <div
         className="flex h-full transition-transform duration-500 ease-in-out motion-reduce:transition-none"
