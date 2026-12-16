@@ -43,7 +43,7 @@ export default function Home() {
             </div>
           </section>
 
-          <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-8 w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
             <PromoBanner />
           </div>
         </div>

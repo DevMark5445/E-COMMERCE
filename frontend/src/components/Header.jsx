@@ -61,11 +61,13 @@ export default function Header({ wishlistCount = 0 }) {
               className="h-10 w-10 object-contain"
               fallbackClassName="h-10 w-10 rounded-xl"
             />
-            <span className="hidden leading-tight lg:block">
-              <span className="block text-lg font-extrabold tracking-tight text-white">
+            <span className="block shrink-0 whitespace-nowrap leading-tight">
+              <span className="block text-[11px] font-extrabold tracking-tight text-white sm:text-base lg:text-lg">
                 NGUYA'S
               </span>
-              <span className="block text-sm font-bold text-[#f7941d]">Hardware</span>
+              <span className="block text-[9px] font-bold text-[#f7941d] sm:text-xs lg:text-sm">
+                Hardware
+              </span>
             </span>
           </NavLink>
 

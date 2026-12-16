@@ -1,11 +1,11 @@
 export const products = [
   {
-    id: "dulux-matt-20l",
-    name: "Dulux Matt Emulsion Paint 20L",
+    id: "vinyl-matt-emulsion-20l",
+    name: "Vinyl Matt Emulsion Paint 20L",
     discount: 20,
     price: "KSh 6,499",
     oldPrice: "KSh 8,100",
-    image: "/images/products/prod-dulux-20l.png",
+    image: "/images/products/vinyl-matt-emulsion.png",
   },
   {
     id: "dangote-cement-50kg",
@@ -21,7 +21,7 @@ export const products = [
     discount: 25,
     price: "KSh 3,999",
     oldPrice: "KSh 5,300",
-    image: "/images/products/product_impact_drill.jpg",
+    image: "/images/products/impact-drill-750w.png",
   },
   {
     id: "mk-switch-1gang",
@@ -37,6 +37,6 @@ export const products = [
     discount: 18,
     price: "KSh 450",
     oldPrice: "KSh 550",
-    image: "/images/products/prod-pvc-pipes.png",
+    image: "/images/products/pvc-pipes-2-inch.png",
   },
 ]

@@ -6,7 +6,7 @@ export default function PromoBanner() {
   return (
     <section
       aria-label="Delivery and promotional offers"
-      className="relative min-h-[150px] overflow-hidden rounded-2xl bg-[#071a3a] shadow-[0_2px_8px_rgba(7,26,58,.08)] sm:min-h-[110px]"
+      className="relative min-h-[150px] w-full overflow-hidden rounded-2xl bg-[#071a3a] shadow-[0_2px_8px_rgba(7,26,58,.08)] sm:min-h-[110px]"
     >
       <div
         className="absolute inset-y-0 right-0 w-[58%] bg-[#f7941d]"
@@ -20,7 +20,7 @@ export default function PromoBanner() {
         className="absolute bottom-0 right-0 hidden h-full w-[38%] object-contain object-bottom sm:block"
         fallbackClassName="absolute bottom-0 right-0 hidden h-full w-[38%] sm:block"
       />
-      <div className="relative z-10 grid min-h-[150px] grid-cols-1 items-center gap-4 px-5 py-5 sm:min-h-[110px] sm:grid-cols-[1fr_1px_1fr_auto] sm:px-8">
+      <div className="relative z-10 mx-auto grid min-h-[150px] w-full max-w-screen-xl grid-cols-1 items-center gap-4 px-5 py-5 sm:min-h-[110px] sm:grid-cols-[1fr_1px_1fr_auto] sm:px-8">
         <div className="flex items-center gap-3">
           <Truck aria-hidden="true" className="h-9 w-9 shrink-0 text-white" />
           <div>

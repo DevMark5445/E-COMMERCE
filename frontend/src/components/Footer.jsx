@@ -33,7 +33,7 @@ export default function Footer() {
             className="inline-flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
           >
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#f7941d] text-[#071a3a]">
-              <span className="text-xl font-black">BR</span>
+              <span className="text-xl font-black">NG</span>
             </span>
             <span className="leading-tight">
               <span className="block text-xl font-extrabold text-white">NGUYA'S</span>
