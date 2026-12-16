@@ -1,14 +1,15 @@
 import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Home from './pages/Home'
+import Shop from './pages/Shop'
+import Cart from './pages/Cart'
+import ProductDetails from './pages/ProductDetails'
 import { CartProvider } from './context/CartContext'
 import './App.css'
 
 const Router = window.location.protocol === 'file:' ? HashRouter : BrowserRouter
 
 const pages = [
-  { path: '/shop', title: 'Shop', description: 'Browse our latest products and collections.' },
-  { path: '/cart', title: 'Your Cart', description: 'Review the items you are ready to purchase.' },
   { path: '/wishlist', title: 'Your Wishlist', description: 'Keep track of products you love.' },
   { path: '/account', title: 'Your Account', description: 'Manage your orders, profile, and preferences.' },
 ]
@@ -29,6 +30,12 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/:categoryId" element={<Shop />} />
+          <Route path="/shop/:categoryId/:subcategoryId" element={<Shop />} />
+          <Route path="/shop/:categoryId/:subcategoryId/:typeId" element={<Shop />} />
+          <Route path="/product/:productId" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
           {pages.map(({ path, title, description }) => (
             <Route
               key={path}

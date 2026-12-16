@@ -1,0 +1,196 @@
+import { housePaintBrands, housePaintTypes } from "./housePaints";
+
+const listings = [
+  {
+    typeId: "interior-walls-ceilings",
+    brands: {
+      "crown-paints-kenya": [
+        "Covermatt Emulsion",
+        "Covermatt +2 Emulsion",
+        "Vinyl Matt Luxury Emulsion",
+        "Silk Vinyl Emulsion",
+        "Economy Vesta Emulsion",
+        "Jewel Vinyl Matt",
+        "Jewel Silk",
+      ],
+      "kansai-plascon-kenya": ["Budget Emulsion", "Vinyl Matt", "Vinyl Silk"],
+      "basco-duracoat": [
+        "Ultima Vinyl Silk Sheen Emulsion",
+        "Ultima Classic Matt Emulsion",
+        "Vinyl Matt Deluxe",
+        "Health Protect Emulsion (Matt, Silk and Soft Satin)",
+        "Fungicidal Matt Emulsion",
+        "Ceiling Paint",
+        "Superfast",
+        "Tosha Emulsion",
+      ],
+      "berger-robbialac": ["Cover Emulsion", "Vinyl Matt Emulsion", "Vinyl Silk Emulsion"],
+    },
+  },
+  {
+    typeId: "exterior-walls-masonry",
+    brands: {
+      "crown-paints-kenya": ["Permaplast Emulsion", "Ultraguard Silicone"],
+      "kansai-plascon-kenya": ["WeatherGuard"],
+      "basco-duracoat": [
+        "Ultima 100% Pure Acrylic Outdoor Protector",
+        "Silicone Exterior Emulsion",
+        "Duraplast Weather-Coat",
+      ],
+      "berger-robbialac": ["Weather Guard", "Silicone"],
+    },
+  },
+  {
+    typeId: "textured-decorative-finishes",
+    brands: {
+      "crown-paints-kenya": ["Ruff N’ Tuff", "Rock Master Texture"],
+      "kansai-plascon-kenya": ["WallTex", "Wall Cover", "Archi-texture Graffiato"],
+      "basco-duracoat": ["Real Roc", "Sandtex"],
+      "berger-robbialac": ["TexturZ Tartaruga"],
+    },
+  },
+  {
+    typeId: "primers-sealers-undercoats",
+    brands: {
+      "crown-paints-kenya": [
+        "Emulsion Undercoat",
+        "Universal Undercoat",
+        "Acrylic Primer Sealer Undercoat",
+        "Plus 3 Masonry Primer",
+        "Penetrating Primer",
+        "Universal Alkali-Resisting Primer",
+        "Vesta Regal Grey Primer",
+        "White Wood Primer",
+        "Aluminium Wood Primer",
+      ],
+      "kansai-plascon-kenya": [
+        "Acrylic Primer Sealer Undercoat",
+        "Universal Undercoat",
+        "Plasco Binder",
+      ],
+      "basco-duracoat": [
+        "Emulsion Undercoat",
+        "Universal Undercoat",
+        "Alkali Resistant Primer",
+        "Acrylic Sealer",
+        "Pink and White Primer",
+        "Aluminium Wood Primer",
+        "Aqua Wood Primer",
+        "Rustguard Metal Primer",
+      ],
+      "berger-robbialac": [
+        "Acrylic Binder Clear",
+        "Acrylic Anticorrosive Primer",
+        "Transeal",
+      ],
+    },
+  },
+  {
+    typeId: "wood-metal-finishes",
+    brands: {
+      "crown-paints-kenya": [
+        "Super Gloss",
+        "Eggshell Finish",
+        "Economy Vesta Gloss",
+        "Wood Master Timber Stain",
+        "AquaVar Varnish",
+        "Woodseal Polyurethane Varnish",
+        "Polyurethane Varnish (High Gloss and Matt)",
+        "Two-Pack Polyurethane",
+        "Multi-Purpose Clear Varnish",
+        "Varnish Stains",
+        "NC Sanding Sealer",
+        "NC Varnish",
+        "An-Teak Oil",
+        "Ronseal Hardglaze",
+      ],
+      "kansai-plascon-kenya": [
+        "Super Gloss",
+        "Budget Gloss",
+        "Woodcare Interior",
+        "Woodcare Exterior",
+        "Anteak Oil",
+      ],
+      "basco-duracoat": [
+        "Ultima Aqua Gloss Enamel",
+        "Super Gloss Enamel",
+        "High Gloss Enamel",
+        "Eggshell Finish",
+        "WoodTech Timberex",
+        "Polyurethane Woodseal",
+        "Varnish Stain",
+        "Multi-Purpose Varnish",
+        "Two-Pack Polyurethane Varnish",
+        "Aqua Wood Finish",
+        "NC Sanding Sealer",
+      ],
+      "berger-robbialac": [
+        "Shield Gloss",
+        "Super Gloss",
+        "Woodcare Sanding Sealer",
+        "Polyurethane Varnish",
+        "Varnish",
+        "Woodcare Interior & Exterior",
+      ],
+    },
+  },
+  {
+    typeId: "roof-paints",
+    brands: {
+      "crown-paints-kenya": ["Roof Paint", "Roof Master", "Economy Roof Paint"],
+      "kansai-plascon-kenya": ["Roof Paint"],
+      "basco-duracoat": [
+        "Ultima Sun Proof 100% Acrylic Emulsion Roof Paint",
+        "Roof Paint",
+        "Roof Paint One Coat",
+        "RoofTec Self-Priming Acrylic Roof Paint",
+      ],
+      "berger-robbialac": [],
+    },
+  },
+  {
+    typeId: "floor-paints",
+    brands: {
+      "crown-paints-kenya": ["Floor Paint", "Two-Pack Epoxy Floor Paint"],
+      "kansai-plascon-kenya": ["Budget Floor Paint"],
+      "basco-duracoat": ["Floor Paint", "Two-Pack Epoxy Floor Paint"],
+      "berger-robbialac": [],
+    },
+  },
+  {
+    typeId: "waterproofing-water-repellent",
+    brands: {
+      "crown-paints-kenya": [
+        "Rain Protek",
+        "Damp Protek",
+        "Butyl Rubber Paint Type A",
+        "Silicone Water Repellent Solution",
+      ],
+      "kansai-plascon-kenya": [],
+      "basco-duracoat": ["AquaTech Rainshield", "Clearsil"],
+      "berger-robbialac": [],
+    },
+  },
+];
+
+const brandNames = new Map(housePaintBrands.map(({ id, name }) => [id, name]));
+const paintTypeNames = new Map(housePaintTypes.map(({ id, name }) => [id, name]));
+
+function slugify(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export const housePaintProducts = listings.flatMap(({ typeId, brands }) =>
+  Object.entries(brands).flatMap(([brandId, productNames]) =>
+    productNames.map((name) => ({
+      id: `house-paint-${brandId}-${typeId}-${slugify(name)}`,
+      name,
+      category: "paints",
+      brandId,
+      brandName: brandNames.get(brandId),
+      paintType: typeId,
+      paintTypeName: paintTypeNames.get(typeId),
+      setupRequired: true,
+    })),
+  ),
+);

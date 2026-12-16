@@ -2,6 +2,11 @@ export const products = [
   {
     id: "vinyl-matt-emulsion-20l",
     name: "Vinyl Matt Emulsion Paint 20L",
+    category: "paints",
+    brandId: "brand-not-specified",
+    brandName: "Brand not specified",
+    packSize: "20L",
+    finish: "Matt",
     discount: 20,
     price: "KSh 6,499",
     oldPrice: "KSh 8,100",
@@ -10,6 +15,7 @@ export const products = [
   {
     id: "dangote-cement-50kg",
     name: "Dangote Cement 50KG",
+    category: "cement",
     discount: 15,
     price: "KSh 670",
     oldPrice: "KSh 790",
@@ -18,6 +24,7 @@ export const products = [
   {
     id: "ingco-drill-750w",
     name: "Ingco Impact Drill 750W",
+    category: "power-tools",
     discount: 25,
     price: "KSh 3,999",
     oldPrice: "KSh 5,300",
@@ -26,14 +33,16 @@ export const products = [
   {
     id: "mk-switch-1gang",
     name: "MK Switch 1 Gang",
+    category: "electrical",
     discount: 30,
     price: "KSh 250",
     oldPrice: "KSh 360",
-    image: "/images/products/prod-switch-1gang.png",
+    image: "/images/products/mk-switch-1-gang.jpeg",
   },
   {
     id: "pvc-pipes-2-inch",
     name: 'PVC Pipes 2"',
+    category: "plumbing",
     discount: 18,
     price: "KSh 450",
     oldPrice: "KSh 550",

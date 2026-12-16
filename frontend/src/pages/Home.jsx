@@ -22,7 +22,7 @@ export default function Home() {
               to="/shop"
               headingId="categories-heading"
             />
-            <div className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-none lg:grid lg:grid-cols-7 lg:overflow-visible">
+            <div className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-none lg:grid lg:grid-cols-8 lg:overflow-visible">
               {categories.map((category) => (
                 <CategoryCard key={category.id} category={category} />
               ))}

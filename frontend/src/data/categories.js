@@ -1,8 +1,12 @@
+import { plumbingToolSubcategories } from "./plumbingTools";
+import { housePaintBrands } from "./housePaints";
+
 export const categories = [
   {
     id: "paints",
-    name: "Paints & Accessories",
+    name: "House Paints",
     image: "/images/categories/category_paints.jpg",
+    subcategories: housePaintBrands,
   },
   {
     id: "cement",
@@ -18,6 +22,12 @@ export const categories = [
     id: "plumbing",
     name: "Plumbing Equipment",
     image: "/images/categories/category_plumbing.jpg",
+  },
+  {
+    id: "plumbing-tools",
+    name: "Plumbing Tools",
+    image: "/images/categories/category_plumbing.jpg",
+    subcategories: plumbingToolSubcategories.map(({ id, name }) => ({ id, name })),
   },
   {
     id: "electrical",
