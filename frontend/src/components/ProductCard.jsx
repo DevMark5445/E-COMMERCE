@@ -112,30 +112,32 @@ export default function ProductCard({ product }) {
       {product.setupRequired && (
         <p className="mt-2 text-xs font-semibold text-amber-800">Needs product setup before purchase</p>
       )}
-      <Link
-        to={`/product/${encodeURIComponent(product.id)}`}
-        className="mt-3 inline-flex min-h-10 items-center justify-center rounded-md border border-[#071a3a] px-3 py-2 text-sm font-bold text-[#071a3a] transition-colors hover:bg-[#fff7ed] hover:text-[#071a3a] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
-      >
-        View Details
-      </Link>
-      <button
-        type="button"
-        onClick={handleAdd}
-        disabled={!canAddToCart}
-        className="mt-2 flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-[#071a3a] px-3 py-2 text-sm font-bold text-white transition-all hover:bg-[#f7941d] hover:text-[#071a3a] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 disabled:hover:bg-slate-300 disabled:hover:text-slate-600 disabled:active:scale-100"
-      >
-        {added ? (
-          <>
-            <Check aria-hidden="true" className="h-5 w-5" />
-            Added
-          </>
-        ) : (
-          <>
-            <ShoppingCart aria-hidden="true" className="h-5 w-5" />
-            Add to Cart
-          </>
-        )}
-      </button>
+      <div className="mt-auto grid gap-2 pt-3">
+        <Link
+          to={`/product/${encodeURIComponent(product.id)}`}
+          className="inline-flex min-h-10 w-full items-center justify-center rounded-md border border-[#071a3a] px-3 py-2 text-sm font-bold text-[#071a3a] transition-colors hover:bg-[#fff7ed] hover:text-[#071a3a] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
+        >
+          View Details
+        </Link>
+        <button
+          type="button"
+          onClick={handleAdd}
+          disabled={!canAddToCart}
+          className="flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-[#071a3a] px-3 py-2 text-sm font-bold text-white transition-all hover:bg-[#f7941d] hover:text-[#071a3a] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 disabled:hover:bg-slate-300 disabled:hover:text-slate-600 disabled:active:scale-100"
+        >
+          {added ? (
+            <>
+              <Check aria-hidden="true" className="h-5 w-5" />
+              Added
+            </>
+          ) : (
+            <>
+              <ShoppingCart aria-hidden="true" className="h-5 w-5" />
+              Add to Cart
+            </>
+          )}
+        </button>
+      </div>
     </article>
   );
 }

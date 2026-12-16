@@ -6,7 +6,7 @@ import { categories } from "../data/categories";
 import { catalogProducts } from "../data/catalog";
 
 const horizontalRowClass =
-  "flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-1 py-2 scroll-smooth";
+  "flex snap-x snap-mandatory divide-x divide-slate-300 overflow-x-auto overscroll-x-contain px-1 py-2 scroll-smooth";
 
 export default function Shop() {
   const { categoryId = "", subcategoryId = "", typeId = "" } = useParams();
@@ -141,7 +141,7 @@ export default function Shop() {
             aria-label="Shop categories"
             className="mb-4 flex gap-2 overflow-x-auto overscroll-x-contain pb-2"
           >
-            <div className="flex w-max min-w-full gap-2">
+            <div className="flex w-max min-w-full divide-x divide-slate-300">
               <CategoryFilter
                 label="All products"
                 active={!selectedCategory}
@@ -161,7 +161,7 @@ export default function Shop() {
           {!selectedCategory && (
             <ul aria-label="Product categories" className={horizontalRowClass}>
               {(search && matchingCategories.length ? matchingCategories : categories).map((item) => (
-                <li key={item.id} className="w-[230px] shrink-0 snap-start">
+                <li key={item.id} className="shrink-0 snap-start">
                   <CategoryCard category={item} />
                 </li>
               ))}
@@ -174,7 +174,7 @@ export default function Shop() {
               </h2>
               <ul aria-label={childGroupTitle} className={horizontalRowClass}>
                 {childGroups.map((child) => (
-                  <li key={child.id} className="w-[260px] shrink-0 snap-start">
+                  <li key={child.id} className="shrink-0 snap-start">
                     <SubcategoryCard
                       category={category}
                       subcategory={child}
@@ -196,7 +196,7 @@ export default function Shop() {
               </h2>
               <ul aria-label="Matching groups and paint types" className={horizontalRowClass}>
                 {matchingSubcategories.map(({ category: parent, subcategory: child }) => (
-                  <li key={`${parent.id}-${child.id}`} className="w-[260px] shrink-0 snap-start">
+                  <li key={`${parent.id}-${child.id}`} className="shrink-0 snap-start">
                     <SubcategoryCard
                       category={parent}
                       subcategory={child}
@@ -204,7 +204,7 @@ export default function Shop() {
                   </li>
                 ))}
                 {matchingTypes.map(({ category: parent, subcategory: group, type: child }) => (
-                  <li key={`${parent.id}-${group.id}-${child.id}`} className="w-[260px] shrink-0 snap-start">
+                  <li key={`${parent.id}-${group.id}-${child.id}`} className="shrink-0 snap-start">
                     <SubcategoryCard
                       category={parent}
                       subcategory={child}
@@ -274,10 +274,10 @@ function SubcategoryCard({
     <Link
       to={to}
       aria-current={active ? "page" : undefined}
-      className={`flex min-h-[68px] items-center break-words rounded-xl border p-4 text-sm font-semibold leading-5 shadow-[0_2px_8px_rgba(7,26,58,.08)] transition-all duration-200 hover:-translate-y-1 hover:underline hover:underline-offset-4 hover:shadow-[0_12px_24px_rgba(7,26,58,.16)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] focus-visible:underline focus-visible:underline-offset-4 motion-reduce:transition-none ${
+      className={`inline-flex min-h-11 shrink-0 snap-start items-center whitespace-nowrap px-4 py-2 text-sm font-semibold transition-colors hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] focus-visible:underline focus-visible:underline-offset-4 ${
         active
-          ? "border-[#071a3a] bg-[#071a3a] text-white hover:border-[#f7941d] hover:bg-[#102a55] hover:text-white"
-          : "border-[#e5e9f0] bg-white text-[#071a3a] hover:border-[#f7941d] hover:bg-[#fff7ed] hover:text-[#071a3a]"
+          ? "font-bold text-[#9a3412] underline underline-offset-4"
+          : "text-[#071a3a] hover:text-[#9a3412]"
       }`}
     >
       {subcategory.name}
@@ -294,10 +294,10 @@ function CategoryFilter({ category = "", label, active, search = "" }) {
     <Link
       to={to}
       aria-current={active ? "page" : undefined}
-      className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] focus-visible:underline focus-visible:underline-offset-4 ${
+      className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-4 py-2 text-sm font-semibold transition-colors hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] focus-visible:underline focus-visible:underline-offset-4 ${
         active
-          ? "border-[#071a3a] bg-[#071a3a] text-white hover:border-[#f7941d] hover:bg-[#102a55] hover:text-white"
-          : "border-slate-200 bg-white text-[#071a3a] hover:border-[#f7941d] hover:bg-[#fff7ed] hover:text-[#071a3a]"
+          ? "font-bold text-[#9a3412] underline underline-offset-4"
+          : "text-[#071a3a] hover:text-[#9a3412]"
       }`}
     >
       {label}

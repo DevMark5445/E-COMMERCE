@@ -22,11 +22,16 @@ export default function Home() {
               to="/shop"
               headingId="categories-heading"
             />
-            <div className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-none lg:grid lg:grid-cols-8 lg:overflow-visible">
+            <ul
+              aria-label="Shop categories"
+              className="flex w-full snap-x snap-mandatory divide-x divide-slate-300 overflow-x-auto overscroll-x-contain scroll-smooth px-1 pb-2"
+            >
               {categories.map((category) => (
-                <CategoryCard key={category.id} category={category} />
+                <li key={category.id} className="shrink-0 snap-start">
+                  <CategoryCard category={category} />
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
 
           <section aria-labelledby="trending-heading" className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8">
