@@ -47,7 +47,7 @@ export default function Header({ wishlistCount = 0 }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-[#071a3a] text-white shadow-[0_4px_20px_rgba(7,26,58,0.24)]">
+      <header className="sticky top-0 z-50 bg-white text-[#071a3a] shadow-[0_4px_20px_rgba(7,26,58,0.12)]">
         <div className="mx-auto flex w-full items-center gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
           <NavLink
             to="/"
@@ -62,7 +62,7 @@ export default function Header({ wishlistCount = 0 }) {
               fallbackClassName="h-10 w-10 rounded-xl"
             />
             <span className="block shrink-0 whitespace-nowrap leading-tight">
-              <span className="block text-[11px] font-extrabold tracking-tight text-white sm:text-base lg:text-lg">
+              <span className="block text-[11px] font-extrabold tracking-tight text-[#071a3a] sm:text-base lg:text-lg">
                 NGUYA'S
               </span>
               <span className="block text-[9px] font-bold text-[#f7941d] sm:text-xs lg:text-sm">
@@ -74,7 +74,7 @@ export default function Header({ wishlistCount = 0 }) {
           <form
             role="search"
             onSubmit={handleSearch}
-            className="mx-auto flex min-w-0 flex-1 items-center rounded-full bg-white p-1 shadow-inner lg:max-w-xl"
+            className="mx-auto flex min-w-0 flex-1 items-center rounded-full border border-[#cbd5e1] bg-[#f1f5f9] p-1 shadow-[0_2px_8px_rgba(15,23,42,0.12)] lg:max-w-xl"
           >
             <label htmlFor="site-search" className="sr-only">
               Search products
@@ -108,8 +108,8 @@ export default function Header({ wishlistCount = 0 }) {
                   className={({ isActive }) =>
                     `group relative flex h-11 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold transition-colors lg:px-3 ${
                       isActive
-                        ? "bg-white/10 text-[#f7941d]"
-                        : "text-white hover:bg-white/10 hover:text-[#f7941d]"
+                        ? "bg-[#f7941d]/10 text-[#f7941d]"
+                        : "text-[#071a3a] hover:bg-[#071a3a]/5 hover:text-[#f7941d]"
                     }`
                   }
                 >
@@ -132,7 +132,7 @@ export default function Header({ wishlistCount = 0 }) {
 
         </div>
 
-        <nav aria-label="Mobile quick links" className="border-t border-white/10 md:hidden">
+        <nav aria-label="Mobile quick links" className="border-t border-[#071a3a]/10 md:hidden">
           <ul className="grid grid-cols-5">
             {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
               const count = badge ? counts[badge] : 0;
@@ -145,8 +145,8 @@ export default function Header({ wishlistCount = 0 }) {
                     className={({ isActive }) =>
                       `group flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[10px] font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f7941d] ${
                         isActive
-                          ? "bg-white/10 text-[#f7941d]"
-                          : "text-slate-200 hover:bg-white/10 hover:text-white"
+                          ? "bg-[#f7941d]/10 text-[#f7941d]"
+                          : "text-[#071a3a] hover:bg-[#071a3a]/5 hover:text-[#f7941d]"
                       }`
                     }
                   >

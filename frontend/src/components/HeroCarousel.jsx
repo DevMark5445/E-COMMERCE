@@ -54,7 +54,7 @@ export default function HeroCarousel() {
         touchStart.current = event.touches[0].clientX;
       }}
       onTouchEnd={handleTouchEnd}
-      className="relative h-[300px] w-full overflow-hidden bg-[#071a3a] shadow-[0_8px_24px_rgba(7,26,58,.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] sm:h-[340px] lg:h-[380px]"
+      className="relative h-[300px] w-full overflow-hidden bg-white shadow-[0_8px_24px_rgba(7,26,58,.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] sm:h-[340px] lg:h-[380px]"
     >
       <div
         className="flex h-full transition-transform duration-500 ease-in-out motion-reduce:transition-none"
@@ -75,18 +75,18 @@ export default function HeroCarousel() {
               fallbackClassName="absolute inset-y-0 left-[38%] h-full w-[62%]"
             />
             <div
-              className="absolute inset-0 bg-[#071a3a]"
+              className="absolute inset-0 bg-white"
               style={{ clipPath: "polygon(0 0, 68% 0, 48% 100%, 0 100%)" }}
             />
             <div className="relative z-10 flex h-full max-w-[62%] flex-col justify-center px-5 py-6 sm:px-8 lg:px-12">
               <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#f7941d] sm:text-sm">
                 {slide.eyebrow}
               </p>
-              <h1 className="text-3xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="text-3xl font-extrabold leading-[1.05] text-[#071a3a] sm:text-5xl lg:text-6xl">
                 {slide.title}
                 <span className="block text-[#f7941d]">{slide.accent}</span>
               </h1>
-              <p className="mt-3 max-w-xl text-sm font-medium leading-6 text-white/90 sm:text-lg">
+              <p className="mt-3 max-w-xl text-sm font-medium leading-6 text-[#071a3a]/90 sm:text-lg">
                 {slide.description}
               </p>
               <Link
@@ -105,7 +105,7 @@ export default function HeroCarousel() {
         type="button"
         aria-label="Previous slide"
         onClick={() => show(active - 1)}
-        className="absolute left-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#071a3a]/70 text-white transition hover:bg-[#071a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
+        className="absolute left-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#071a3a] shadow-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
       >
         <ChevronLeft aria-hidden="true" className="h-6 w-6" />
       </button>
@@ -113,7 +113,7 @@ export default function HeroCarousel() {
         type="button"
         aria-label="Next slide"
         onClick={() => show(active + 1)}
-        className="absolute right-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#071a3a]/70 text-white transition hover:bg-[#071a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
+        className="absolute right-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#071a3a] shadow-md transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
       >
         <ChevronRight aria-hidden="true" className="h-6 w-6" />
       </button>
