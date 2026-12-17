@@ -6,7 +6,7 @@ export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const count = items.reduce((total, item) => total + item.quantity, 0);
 
-  function addItem(product, packSize) {
+  function addItem(product, packSize, options = {}) {
     if (!product?.id || !product.price || product.setupRequired || product.priceIsPlaceholder) {
       throw new Error("This product needs complete catalog data before it can be added to the cart.");
     }
@@ -19,7 +19,9 @@ export function CartProvider({ children }) {
       throw new Error("The selected pack size needs a verified price before purchase.");
     }
 
-    const key = `${product.id}:${packSize || ""}`;
+    const color = options.color || "";
+    const colorCode = options.colorCode || "";
+    const key = `${product.id}:${packSize || ""}:${color}:${colorCode}`;
     setItems((currentItems) => {
       const existing = currentItems.find((item) => item.key === key);
       if (existing) {
@@ -28,7 +30,10 @@ export function CartProvider({ children }) {
         );
       }
 
-      return [...currentItems, { key, product, packSize, quantity: 1 }];
+      return [
+        ...currentItems,
+        { key, product, packSize, color, colorCode, quantity: 1 },
+      ];
     });
   }
 

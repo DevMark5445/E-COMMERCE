@@ -21,6 +21,8 @@ export default function ProductDetails() {
   const { addItem } = useCart();
   const packSizes = product?.packSizes || (product?.packSize ? [product.packSize] : []);
   const [selectedPackSize, setSelectedPackSize] = useState(packSizes[0] || "");
+  const [selectedColor, setSelectedColor] = useState("");
+  const [customColor, setCustomColor] = useState("");
   const [added, setAdded] = useState(false);
   const selectedPrice =
     packSizes.length > 1 ? product?.packPrices?.[selectedPackSize] : product?.price;
@@ -31,7 +33,8 @@ export default function ProductDetails() {
     !product.priceIsPlaceholder &&
     Boolean(selectedPrice) &&
     (!packSizes.length || Boolean(selectedPackSize)) &&
-    !isOutOfStock;
+    !isOutOfStock &&
+    (!product?.category || product.category !== "paints" || Boolean(selectedColor || customColor.trim()));
 
   if (!product) {
     return (
@@ -48,7 +51,10 @@ export default function ProductDetails() {
   }
 
   function handleAdd() {
-    addItem(product, selectedPackSize || undefined);
+    addItem(product, selectedPackSize || undefined, {
+      color: selectedColor || customColor.trim(),
+      colorCode: "",
+    });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 900);
   }
@@ -118,6 +124,69 @@ export default function ProductDetails() {
                   ))}
                 </select>
               </label>
+            )}
+
+            {product.category === "paints" && (
+              <fieldset className="mt-5">
+                <legend className="text-sm font-semibold text-[#071a3a]">
+                  Paint color
+                </legend>
+                <p className="mt-1 text-xs text-slate-600">
+                  Choose an available catalog color or enter the exact brand color name/code.
+                </p>
+                {product.colors?.length ? (
+                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {product.colors.map((color) => (
+                      <label
+                        key={color.code || color.name}
+                        className={`flex cursor-pointer items-center gap-2 rounded-md border p-2 text-sm ${
+                          selectedColor === color.name
+                            ? "border-[#f7941d] ring-2 ring-[#f7941d]/30"
+                            : "border-slate-300"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="paint-color"
+                          value={color.name}
+                          checked={selectedColor === color.name}
+                          onChange={() => {
+                            setSelectedColor(color.name);
+                            setCustomColor("");
+                          }}
+                          className="sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="h-6 w-6 shrink-0 rounded-full border border-slate-400"
+                          style={{ backgroundColor: color.hex || "#ffffff" }}
+                        />
+                        <span>
+                          {color.name}
+                          {color.code ? ` (${color.code})` : ""}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-2 text-xs font-medium text-amber-800">
+                    Store catalog colors are not available. Enter a brand color name/code below.
+                  </p>
+                )}
+                <label className="mt-3 block text-sm font-semibold text-[#071a3a]">
+                  Color name or code
+                  <input
+                    type="text"
+                    value={customColor}
+                    onChange={(event) => {
+                      setCustomColor(event.target.value);
+                      if (event.target.value) setSelectedColor("");
+                    }}
+                    placeholder="e.g. Magnolia or CP 1234"
+                    className="mt-1 min-h-11 w-full rounded-md border border-slate-300 px-3 text-sm font-normal text-[#071a3a] focus:border-[#f7941d] focus:outline-none focus:ring-2 focus:ring-[#f7941d]/40"
+                  />
+                </label>
+              </fieldset>
             )}
 
             <p className="mt-5 text-2xl font-extrabold text-[#d32f2f]">

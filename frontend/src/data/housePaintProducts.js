@@ -180,17 +180,42 @@ function slugify(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export const housePaintProducts = listings.flatMap(({ typeId, brands }) =>
-  Object.entries(brands).flatMap(([brandId, productNames]) =>
-    productNames.map((name) => ({
-      id: `house-paint-${brandId}-${typeId}-${slugify(name)}`,
-      name,
-      category: "paints",
-      brandId,
-      brandName: brandNames.get(brandId),
-      paintType: typeId,
-      paintTypeName: paintTypeNames.get(typeId),
-      setupRequired: true,
-    })),
-  ),
-);
+const crownPaintAssets = {
+  "Vinyl Matt Luxury Emulsion": {
+    image: "https://www.crownpaints.co.ke/storage/products/images/luxury-vinylmatt.png",
+    packSize: "4L",
+  },
+  "Silk Vinyl Emulsion": {
+    image: "https://www.crownpaints.co.ke/storage/products/images/silk-vinyl-emulsion.png",
+    packSize: "4L",
+  },
+  "Woodseal Polyurethane Varnish": {
+    image: "https://www.crownpaints.co.ke/storage/products/images/polyurethane-woodseal-clear-varnish.png",
+    packSize: "4L",
+  },
+  "An-Teak Oil": {
+    image: "https://www.crownpaints.co.ke/storage/products/images/woodmaster-anteak-oil-updated.png",
+    packSize: "5L",
+  },
+  "Ultraguard Silicone": {
+    image: "https://www.crownpaints.co.ke/storage/products/images/ultra-guard-silicone.png",
+    packSize: "4L",
+  },
+};
+
+export const housePaintProducts = listings
+  .flatMap(({ typeId, brands }) =>
+    Object.entries(brands).flatMap(([brandId, productNames]) =>
+      productNames.map((name) => ({
+        id: `house-paint-${brandId}-${typeId}-${slugify(name)}`,
+        name,
+        category: "paints",
+        brandId,
+        brandName: brandNames.get(brandId),
+        paintType: typeId,
+        paintTypeName: paintTypeNames.get(typeId),
+        setupRequired: true,
+        ...(brandId === "crown-paints-kenya" ? crownPaintAssets[name] : {}),
+      })),
+    ),
+  );

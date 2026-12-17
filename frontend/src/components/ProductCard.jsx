@@ -9,6 +9,8 @@ export default function ProductCard({ product }) {
   const [added, setAdded] = useState(false);
   const packSizes = product.packSizes || (product.packSize ? [product.packSize] : []);
   const [selectedPackSize, setSelectedPackSize] = useState(packSizes[0] || "");
+  const [selectedColor, setSelectedColor] = useState("");
+  const [customColor, setCustomColor] = useState("");
   const selectedPrice =
     packSizes.length > 1 ? product.packPrices?.[selectedPackSize] : product.price;
   const isOutOfStock = product.stockStatus?.toLowerCase() === "out of stock";
@@ -17,10 +19,14 @@ export default function ProductCard({ product }) {
     !product.priceIsPlaceholder &&
     Boolean(selectedPrice) &&
     (!packSizes.length || Boolean(selectedPackSize)) &&
-    !isOutOfStock;
+    !isOutOfStock &&
+    (product.category !== "paints" || Boolean(selectedColor || customColor.trim()));
 
   function handleAdd() {
-    addItem(product, selectedPackSize || undefined);
+    addItem(product, selectedPackSize || undefined, {
+      color: selectedColor || customColor.trim(),
+      colorCode: "",
+    });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 900);
   }
@@ -111,6 +117,45 @@ export default function ProductCard({ product }) {
       ) : null}
       {product.setupRequired && (
         <p className="mt-2 text-xs font-semibold text-amber-800">Needs product setup before purchase</p>
+      )}
+      {product.category === "paints" && (
+        <fieldset className="mt-3">
+          <legend className="text-xs font-semibold text-[#071a3a]">Paint color</legend>
+          {product.colors?.length ? (
+            <select
+              value={selectedColor}
+              onChange={(event) => {
+                setSelectedColor(event.target.value);
+                setCustomColor("");
+              }}
+              className="mt-1 min-h-10 w-full rounded-md border border-slate-300 bg-white px-2 text-sm text-[#071a3a] focus:border-[#f7941d] focus:outline-none focus:ring-2 focus:ring-[#f7941d]/40"
+            >
+              <option value="">Select catalog color</option>
+              {product.colors.map((color) => (
+                <option key={color.code || color.name} value={color.name}>
+                  {color.name}{color.code ? ` (${color.code})` : ""}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <p className="mt-1 text-[11px] text-amber-800">
+              Store catalog colors unavailable. Enter a brand color name/code.
+            </p>
+          )}
+          <label className="mt-2 block text-xs font-medium text-slate-700">
+            Color name or code
+            <input
+              type="text"
+              value={customColor}
+              onChange={(event) => {
+                setCustomColor(event.target.value);
+                if (event.target.value) setSelectedColor("");
+              }}
+              placeholder="e.g. Magnolia or CP 1234"
+              className="mt-1 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm text-[#071a3a] focus:border-[#f7941d] focus:outline-none focus:ring-2 focus:ring-[#f7941d]/40"
+            />
+          </label>
+        </fieldset>
       )}
       <div className="mt-auto grid gap-2 pt-3">
         <Link

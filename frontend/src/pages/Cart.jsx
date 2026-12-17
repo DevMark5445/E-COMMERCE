@@ -59,6 +59,12 @@ export default function Cart() {
                     {packSize && (
                       <p className="mt-1 text-sm text-slate-600">Pack size: {packSize}</p>
                     )}
+                    {item.color && (
+                      <p className="mt-1 text-sm text-slate-600">Paint color: {item.color}</p>
+                    )}
+                    {item.colorCode && (
+                      <p className="mt-1 text-sm text-slate-600">Color code: {item.colorCode}</p>
+                    )}
                     <p className="mt-2 font-bold text-[#d32f2f]">
                       {getPrice(product, packSize)}
                     </p>
