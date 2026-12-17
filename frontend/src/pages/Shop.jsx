@@ -1,12 +1,8 @@
 import { useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import CategoryCard from "../components/CategoryCard";
 import ProductCard from "../components/ProductCard";
 import { categories } from "../data/categories";
 import { catalogProducts } from "../data/catalog";
-
-const horizontalRowClass =
-  "flex snap-x snap-mandatory divide-x divide-slate-300 overflow-x-auto overscroll-x-contain px-1 py-2 scroll-smooth";
 
 export default function Shop() {
   const { categoryId = "", subcategoryId = "", typeId = "" } = useParams();
@@ -136,88 +132,7 @@ export default function Shop() {
           </p>
         </header>
 
-        <section aria-label="Product categories">
-          <nav
-            aria-label="Shop categories"
-            className="mb-4 flex gap-2 overflow-x-auto overscroll-x-contain pb-2"
-          >
-            <div className="flex w-max min-w-full divide-x divide-slate-300">
-              <CategoryFilter
-                label="All products"
-                active={!selectedCategory}
-                search={searchQuery}
-              />
-              {categories.map((item) => (
-                <CategoryFilter
-                  key={item.id}
-                  category={item.id}
-                  label={item.name}
-                  active={selectedCategory === item.id}
-                  search={searchQuery}
-                />
-              ))}
-            </div>
-          </nav>
-          {!selectedCategory && (
-            <ul aria-label="Product categories" className={horizontalRowClass}>
-              {(search && matchingCategories.length ? matchingCategories : categories).map((item) => (
-                <li key={item.id} className="shrink-0 snap-start">
-                  <CategoryCard category={item} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {childGroups.length > 0 && (
-            <section aria-labelledby="category-groups-heading" className="mt-6">
-              <h2 id="category-groups-heading" className="mb-3 text-lg font-bold text-[#071a3a]">
-                {childGroupTitle}
-              </h2>
-              <ul aria-label={childGroupTitle} className={horizontalRowClass}>
-                {childGroups.map((child) => (
-                  <li key={child.id} className="shrink-0 snap-start">
-                    <SubcategoryCard
-                      category={category}
-                      subcategory={child}
-                      parentSubcategory={nestedGroups ? subcategory : undefined}
-                      active={typeId ? typeId === child.id : subcategoryId === child.id}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {!selectedCategory && search && (matchingSubcategories.length > 0 || matchingTypes.length > 0) && (
-            <section aria-labelledby="matching-tool-types-heading" className="mt-6">
-              <h2
-                id="matching-tool-types-heading"
-                className="mb-3 text-lg font-bold text-[#071a3a]"
-              >
-                Matching groups and paint types
-              </h2>
-              <ul aria-label="Matching groups and paint types" className={horizontalRowClass}>
-                {matchingSubcategories.map(({ category: parent, subcategory: child }) => (
-                  <li key={`${parent.id}-${child.id}`} className="shrink-0 snap-start">
-                    <SubcategoryCard
-                      category={parent}
-                      subcategory={child}
-                    />
-                  </li>
-                ))}
-                {matchingTypes.map(({ category: parent, subcategory: group, type: child }) => (
-                  <li key={`${parent.id}-${group.id}-${child.id}`} className="shrink-0 snap-start">
-                    <SubcategoryCard
-                      category={parent}
-                      subcategory={child}
-                      parentSubcategory={group}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </section>
-
-        <section aria-labelledby="shop-products-heading" className="mt-10">
+        <section aria-labelledby="shop-products-heading" className="mt-4">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 id="shop-products-heading" className="text-xl font-extrabold text-[#071a3a] sm:text-2xl">
@@ -257,50 +172,5 @@ export default function Shop() {
         </section>
       </div>
     </main>
-  );
-}
-
-function SubcategoryCard({
-  category,
-  subcategory,
-  parentSubcategory,
-  active = false,
-}) {
-  const to = parentSubcategory
-    ? `/shop/${encodeURIComponent(category.id)}/${encodeURIComponent(parentSubcategory.id)}/${encodeURIComponent(subcategory.id)}`
-    : `/shop/${encodeURIComponent(category.id)}/${encodeURIComponent(subcategory.id)}`;
-
-  return (
-    <Link
-      to={to}
-      aria-current={active ? "page" : undefined}
-      className={`inline-flex min-h-11 shrink-0 snap-start items-center whitespace-nowrap px-4 py-2 text-sm font-semibold transition-colors hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] focus-visible:underline focus-visible:underline-offset-4 ${
-        active
-          ? "font-bold text-[#9a3412] underline underline-offset-4"
-          : "text-[#071a3a] hover:text-[#9a3412]"
-      }`}
-    >
-      {subcategory.name}
-    </Link>
-  );
-}
-
-function CategoryFilter({ category = "", label, active, search = "" }) {
-  const searchQuery = search ? `?search=${encodeURIComponent(search)}` : "";
-  const to = category
-    ? `/shop/${encodeURIComponent(category)}${searchQuery}`
-    : `/shop${searchQuery}`;
-  return (
-    <Link
-      to={to}
-      aria-current={active ? "page" : undefined}
-      className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-4 py-2 text-sm font-semibold transition-colors hover:underline hover:underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] focus-visible:underline focus-visible:underline-offset-4 ${
-        active
-          ? "font-bold text-[#9a3412] underline underline-offset-4"
-          : "text-[#071a3a] hover:text-[#9a3412]"
-      }`}
-    >
-      {label}
-    </Link>
   );
 }

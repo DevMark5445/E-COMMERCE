@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
 import {
   HeartIcon,
   HomeIcon,
@@ -10,6 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { useCart } from "../context/CartContext";
 import SafeImage from "./SafeImage";
+import { categories } from "../data/categories";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", icon: HomeIcon, end: true },
@@ -35,6 +37,7 @@ function Badge({ count }) {
 
 export default function Header({ wishlistCount = 0 }) {
   const [search, setSearch] = useState("");
+  const [openMenu, setOpenMenu] = useState("");
   const navigate = useNavigate();
   const { count: cartCount } = useCart();
   const counts = { cart: cartCount, wishlist: wishlistCount };
@@ -96,54 +99,26 @@ export default function Header({ wishlistCount = 0 }) {
             </button>
           </form>
 
-          <div className="hidden shrink-0 items-center gap-1 md:flex">
+          <nav aria-label="Primary navigation" className="hidden shrink-0 items-center gap-1 md:flex">
             {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
               const count = badge ? counts[badge] : 0;
+              const menuId = `header-menu-${label.toLowerCase()}`;
               return (
-                <NavLink
+                <div
                   key={to}
-                  to={to}
-                  end={end}
-                  aria-label={count ? `${label}, ${count} items` : label}
-                  className={({ isActive }) =>
-                    `group relative flex h-11 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold transition-colors lg:px-3 ${
-                      isActive
-                        ? "bg-[#f7941d]/10 text-[#f7941d]"
-                        : "text-[#071a3a] hover:bg-[#071a3a]/5 hover:text-[#f7941d]"
-                    }`
-                  }
+                  className="relative"
+                  onMouseEnter={() => setOpenMenu(label)}
+                  onMouseLeave={() => setOpenMenu("")}
                 >
-                  {({ isActive }) => (
-                    <>
-                      <span className="relative">
-                        <Icon
-                          aria-hidden="true"
-                          className={`h-6 w-6 ${isActive ? "nav-icon-pop" : ""}`}
-                        />
-                        <Badge count={count} />
-                      </span>
-                      <span className="hidden lg:inline">{label}</span>
-                    </>
-                  )}
-                </NavLink>
-              );
-            })}
-          </div>
-
-        </div>
-
-        <nav aria-label="Mobile quick links" className="border-t border-[#071a3a]/10 md:hidden">
-          <ul className="grid grid-cols-5">
-            {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
-              const count = badge ? counts[badge] : 0;
-              return (
-                <li key={to}>
                   <NavLink
                     to={to}
                     end={end}
+                    aria-haspopup="menu"
+                    aria-expanded={openMenu === label}
+                    aria-controls={menuId}
                     aria-label={count ? `${label}, ${count} items` : label}
                     className={({ isActive }) =>
-                      `group flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[10px] font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f7941d] ${
+                      `group relative flex h-11 items-center justify-center gap-1 rounded-lg px-2 text-sm font-semibold transition-colors lg:px-3 ${
                         isActive
                           ? "bg-[#f7941d]/10 text-[#f7941d]"
                           : "text-[#071a3a] hover:bg-[#071a3a]/5 hover:text-[#f7941d]"
@@ -155,14 +130,90 @@ export default function Header({ wishlistCount = 0 }) {
                         <span className="relative">
                           <Icon
                             aria-hidden="true"
-                            className={`h-5 w-5 ${isActive ? "nav-icon-pop" : ""}`}
+                            className={`h-6 w-6 ${isActive ? "nav-icon-pop" : ""}`}
                           />
                           <Badge count={count} />
                         </span>
-                        <span>{label}</span>
+                        <span className="hidden lg:inline">{label}</span>
+                        <ChevronDown aria-hidden="true" className="hidden h-3.5 w-3.5 lg:block" />
                       </>
                     )}
                   </NavLink>
+                  {openMenu === label && (
+                    <HeaderMenu
+                      id={menuId}
+                      label={label}
+                      to={to}
+                      onNavigate={() => setOpenMenu("")}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+
+        </div>
+
+        <nav aria-label="Mobile quick links" className="border-t border-[#071a3a]/10 md:hidden">
+          <ul className="grid grid-cols-5">
+            {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
+              const count = badge ? counts[badge] : 0;
+              return (
+                <li key={to} className="relative">
+                  <div className="relative">
+                    <NavLink
+                      to={to}
+                      end={end}
+                      aria-label={count ? `${label}, ${count} items` : label}
+                      className={({ isActive }) =>
+                        `group flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[10px] font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f7941d] ${
+                          isActive
+                            ? "bg-[#f7941d]/10 text-[#f7941d]"
+                            : "text-[#071a3a] hover:bg-[#071a3a]/5 hover:text-[#f7941d]"
+                        }`
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <span className="relative">
+                            <Icon
+                              aria-hidden="true"
+                              className={`h-5 w-5 ${isActive ? "nav-icon-pop" : ""}`}
+                            />
+                            <Badge count={count} />
+                          </span>
+                          <span>{label}</span>
+                        </>
+                      )}
+                    </NavLink>
+                    <button
+                      type="button"
+                      aria-label={`Open ${label} menu`}
+                      aria-expanded={openMenu === label}
+                      onClick={() => setOpenMenu((current) => (current === label ? "" : label))}
+                      className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full text-[#071a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
+                    >
+                      <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 ${openMenu === label ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
+                  {openMenu === label && (
+                    <div className="fixed inset-x-2 top-[128px] z-[100] max-h-[55vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-2xl">
+                      <button
+                        type="button"
+                        onClick={() => setOpenMenu("")}
+                        className="mb-1 ml-auto block rounded-md px-3 py-1.5 text-sm font-bold text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
+                      >
+                        Close
+                      </button>
+                      <HeaderMenu
+                        id={`mobile-header-menu-${label.toLowerCase()}`}
+                        label={label}
+                        to={to}
+                        onNavigate={() => setOpenMenu("")}
+                        mobile
+                      />
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -171,5 +222,222 @@ export default function Header({ wishlistCount = 0 }) {
       </header>
 
     </>
+  );
+}
+
+function HeaderMenu({ id, label, to, onNavigate, mobile = false }) {
+  if (label === "Shop") {
+    return <ShopMegaMenu id={id} onNavigate={onNavigate} mobile={mobile} />;
+  }
+
+  const links =
+    label === "Home"
+      ? [
+          { to: "/", label: "Landing page" },
+          { to: "/shop", label: "Browse shop" },
+        ]
+      : [
+          { to, label: `Go to ${label}` },
+        ];
+
+  return (
+    <div
+      id={id}
+      role="menu"
+      className={
+        mobile
+          ? "w-full rounded-lg bg-white p-2"
+          : "absolute left-0 top-full z-[100] w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-2xl"
+      }
+    >
+      {links.map((link) => (
+        <Link
+          key={`${link.to}-${link.label}`}
+          role="menuitem"
+          to={link.to}
+          onClick={onNavigate}
+          className="block rounded-md px-3 py-2 text-sm text-[#071a3a] hover:bg-[#fff7ed] hover:text-[#9a3412]"
+        >
+          {link.label}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function ShopMegaMenu({ id, onNavigate, mobile = false }) {
+  const [activeCategoryId, setActiveCategoryId] = useState(categories[0].id);
+  const [activeSubcategoryId, setActiveSubcategoryId] = useState(
+    categories[0].subcategories?.[0]?.id || "",
+  );
+  const activeCategory =
+    categories.find((category) => category.id === activeCategoryId) || categories[0];
+  const subcategories = activeCategory.subcategories || [];
+  const activeSubcategory =
+    subcategories.find((subcategory) => subcategory.id === activeSubcategoryId) ||
+    subcategories[0];
+
+  function selectCategory(category) {
+    setActiveCategoryId(category.id);
+    setActiveSubcategoryId(category.subcategories?.[0]?.id || "");
+  }
+
+  if (mobile) {
+    return (
+      <div id={id} role="menu" className="w-full bg-white">
+        <Link
+          role="menuitem"
+          to="/shop"
+          onClick={onNavigate}
+          className="block rounded-md px-3 py-2 text-sm font-bold text-[#071a3a] hover:bg-[#fff7ed]"
+        >
+          Browse all products
+        </Link>
+        {categories.map((category) => (
+          <div key={category.id}>
+            <Link
+              role="menuitem"
+              to={`/shop/${encodeURIComponent(category.id)}`}
+              onClick={onNavigate}
+              className="block rounded-md px-3 py-2 text-sm font-semibold text-[#071a3a] hover:bg-[#fff7ed]"
+            >
+              {category.name}
+            </Link>
+            {category.subcategories?.map((subcategory) => (
+              <div key={subcategory.id}>
+                <Link
+                  role="menuitem"
+                  to={`/shop/${encodeURIComponent(category.id)}/${encodeURIComponent(subcategory.id)}`}
+                  onClick={onNavigate}
+                  className="block py-1.5 pl-6 pr-3 text-xs font-semibold text-slate-700 hover:text-[#9a3412]"
+                >
+                  {subcategory.name}
+                </Link>
+                {subcategory.subcategories?.map((type) => (
+                  <Link
+                    key={type.id}
+                    role="menuitem"
+                    to={`/shop/${encodeURIComponent(category.id)}/${encodeURIComponent(subcategory.id)}/${encodeURIComponent(type.id)}`}
+                    onClick={onNavigate}
+                    className="block py-1.5 pl-10 pr-3 text-xs text-slate-600 hover:text-[#9a3412]"
+                  >
+                    {type.name}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      id={id}
+      role="menu"
+      className="absolute left-0 top-full z-[100] grid max-h-[70vh] w-[820px] grid-cols-[220px_240px_minmax(280px,1fr)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
+    >
+      <nav aria-label="Shop categories" className="border-r border-slate-200 bg-slate-50 p-2">
+        <Link
+          role="menuitem"
+          to="/shop"
+          onClick={onNavigate}
+          className="mb-1 block rounded-md px-3 py-2 text-sm font-bold text-[#071a3a] hover:bg-white hover:text-[#9a3412]"
+        >
+          Browse all
+        </Link>
+        {categories.map((category) => (
+          <Link
+            key={category.id}
+            role="menuitem"
+            to={`/shop/${encodeURIComponent(category.id)}`}
+            onClick={onNavigate}
+            onMouseEnter={() => selectCategory(category)}
+            onFocus={() => selectCategory(category)}
+            className={`block w-full rounded-md px-3 py-2 text-left text-sm ${
+              activeCategoryId === category.id
+                ? "bg-[#fff7ed] font-bold text-[#9a3412]"
+                : "text-[#071a3a] hover:bg-white hover:text-[#9a3412]"
+            }`}
+          >
+            {category.name}
+          </Link>
+        ))}
+      </nav>
+
+      <nav aria-label={`${activeCategory.name} groups`} className="overflow-y-auto border-r border-slate-200 p-3">
+        <Link
+          role="menuitem"
+          to={`/shop/${encodeURIComponent(activeCategory.id)}`}
+          onClick={onNavigate}
+          className="mb-2 block text-sm font-bold text-[#071a3a] hover:text-[#9a3412]"
+        >
+          All {activeCategory.name}
+        </Link>
+        {subcategories.length ? (
+          subcategories.map((subcategory) => (
+            <Link
+              key={subcategory.id}
+              role="menuitem"
+              to={`/shop/${encodeURIComponent(activeCategory.id)}/${encodeURIComponent(subcategory.id)}`}
+              onClick={onNavigate}
+              onMouseEnter={() => setActiveSubcategoryId(subcategory.id)}
+              onFocus={() => setActiveSubcategoryId(subcategory.id)}
+              className={`block w-full rounded-md px-2 py-2 text-left text-sm ${
+                activeSubcategory?.id === subcategory.id
+                  ? "bg-[#fff7ed] font-semibold text-[#9a3412]"
+                  : "text-[#071a3a] hover:bg-slate-50 hover:text-[#9a3412]"
+              }`}
+            >
+              {subcategory.name}
+            </Link>
+          ))
+        ) : (
+          <p className="text-sm text-slate-500">Select All {activeCategory.name} to browse.</p>
+        )}
+      </nav>
+
+      <div className="max-h-[70vh] overflow-y-auto p-3">
+        {activeSubcategory?.subcategories?.length ? (
+          <>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+              {activeSubcategory.name}
+            </p>
+            <div className="grid grid-cols-2 gap-x-3">
+              {activeSubcategory.subcategories.map((type) => (
+                <Link
+                  key={type.id}
+                  role="menuitem"
+                  to={`/shop/${encodeURIComponent(activeCategory.id)}/${encodeURIComponent(activeSubcategory.id)}/${encodeURIComponent(type.id)}`}
+                  onClick={onNavigate}
+                  className="rounded-md px-2 py-2 text-sm text-[#071a3a] hover:bg-[#fff7ed] hover:text-[#9a3412]"
+                >
+                  {type.name}
+                </Link>
+              ))}
+            </div>
+          </>
+        ) : activeSubcategory ? (
+          <Link
+            role="menuitem"
+            to={`/shop/${encodeURIComponent(activeCategory.id)}/${encodeURIComponent(activeSubcategory.id)}`}
+            onClick={onNavigate}
+            className="block rounded-md px-2 py-2 text-sm font-semibold text-[#071a3a] hover:bg-[#fff7ed] hover:text-[#9a3412]"
+          >
+            Browse {activeSubcategory.name}
+          </Link>
+        ) : (
+          <Link
+            role="menuitem"
+            to={`/shop/${encodeURIComponent(activeCategory.id)}`}
+            onClick={onNavigate}
+            className="block rounded-md px-2 py-2 text-sm font-semibold text-[#071a3a] hover:bg-[#fff7ed] hover:text-[#9a3412]"
+          >
+            Browse {activeCategory.name}
+          </Link>
+        )}
+      </div>
+    </div>
   );
 }
