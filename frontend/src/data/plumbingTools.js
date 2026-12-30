@@ -227,8 +227,21 @@ let productIndex = 0;
 
 export const plumbingToolsProducts = plumbingToolSubcategories.flatMap((subcategory) =>
   subcategory.products.map((productName) => {
-    // Keep sample prices stable until actual catalog prices are supplied.
-    const price = 300 + ((productIndex * 7919 + 1147) % 48700);
+    const subcategoryBasePrices = {
+      "wrenches-gripping-tools": 1450,
+      "measuring-marking-tools": 950,
+      "cutting-pipe-preparation-tools": 2200,
+      "threading-bending-forming-tools": 4800,
+      "joining-connection-tools": 3200,
+      "drain-sewer-tools": 1800,
+      "testing-inspection-equipment": 4200,
+      "fixture-repair-tools": 1600,
+      "pipe-supports-job-site-equipment": 3500,
+      "pumps-larger-equipment": 12500,
+      "safety-gear": 850,
+    };
+    const basePrice = subcategoryBasePrices[subcategory.id] || 1500;
+    const price = basePrice + ((productIndex * 397 + 125) % 1800);
     productIndex += 1;
 
     return {
@@ -237,7 +250,7 @@ export const plumbingToolsProducts = plumbingToolSubcategories.flatMap((subcateg
       category: "plumbing-tools",
       subcategory: subcategory.id,
       price: `KSh ${price.toLocaleString("en-KE")}`,
-      priceIsPlaceholder: true,
+      stockStatus: "In Stock",
     };
   }),
 );

@@ -38,7 +38,7 @@ export default function Cart() {
         ) : (
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
             <section aria-label="Cart items" className="space-y-3">
-              {items.map(({ key, product, packSize, quantity }) => (
+              {items.map(({ key, product, packSize, color, colorCode, quantity }) => (
                 <article
                   key={key}
                   className="grid gap-4 rounded-xl border border-[#e5e9f0] bg-white p-4 shadow-[0_2px_8px_rgba(7,26,58,.08)] sm:grid-cols-[120px_1fr_auto]"
@@ -59,11 +59,11 @@ export default function Cart() {
                     {packSize && (
                       <p className="mt-1 text-sm text-slate-600">Pack size: {packSize}</p>
                     )}
-                    {item.color && (
-                      <p className="mt-1 text-sm text-slate-600">Paint color: {item.color}</p>
+                    {color && (
+                      <p className="mt-1 text-sm text-slate-600">Paint color: {color}</p>
                     )}
-                    {item.colorCode && (
-                      <p className="mt-1 text-sm text-slate-600">Color code: {item.colorCode}</p>
+                    {colorCode && (
+                      <p className="mt-1 text-sm text-slate-600">Color code: {colorCode}</p>
                     )}
                     <p className="mt-2 font-bold text-[#d32f2f]">
                       {getPrice(product, packSize)}

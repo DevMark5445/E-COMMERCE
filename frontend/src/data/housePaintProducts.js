@@ -176,29 +176,40 @@ const listings = [
 const brandNames = new Map(housePaintBrands.map(({ id, name }) => [id, name]));
 const paintTypeNames = new Map(housePaintTypes.map(({ id, name }) => [id, name]));
 
+const paintPrices = {
+  "interior-walls-ceilings": 3499,
+  "exterior-walls-masonry": 4299,
+  "textured-decorative-finishes": 4999,
+  "primers-sealers-undercoats": 2799,
+  "wood-metal-finishes": 3799,
+  "roof-paints": 4599,
+  "floor-paints": 4799,
+  "waterproofing-water-repellent": 3899,
+};
+
 function slugify(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 const crownPaintAssets = {
   "Vinyl Matt Luxury Emulsion": {
-    image: "https://www.crownpaints.co.ke/storage/products/images/luxury-vinylmatt.png",
+    image: "/images/house-paints/luxury-vinylmatt.png",
     packSize: "4L",
   },
   "Silk Vinyl Emulsion": {
-    image: "https://www.crownpaints.co.ke/storage/products/images/silk-vinyl-emulsion.png",
+    image: "/images/house-paints/silk-vinyl-emulsion.png",
     packSize: "4L",
   },
   "Woodseal Polyurethane Varnish": {
-    image: "https://www.crownpaints.co.ke/storage/products/images/polyurethane-woodseal-clear-varnish.png",
+    image: "/images/house-paints/polyurethane-woodseal-clear-varnish.png",
     packSize: "4L",
   },
   "An-Teak Oil": {
-    image: "https://www.crownpaints.co.ke/storage/products/images/woodmaster-anteak-oil-updated.png",
+    image: "/images/house-paints/woodmaster-anteak-oil-updated.png",
     packSize: "5L",
   },
   "Ultraguard Silicone": {
-    image: "https://www.crownpaints.co.ke/storage/products/images/ultra-guard-silicone.png",
+    image: "/images/house-paints/ultra-guard-silicone.png",
     packSize: "4L",
   },
 };
@@ -206,16 +217,25 @@ const crownPaintAssets = {
 export const housePaintProducts = listings
   .flatMap(({ typeId, brands }) =>
     Object.entries(brands).flatMap(([brandId, productNames]) =>
-      productNames.map((name) => ({
-        id: `house-paint-${brandId}-${typeId}-${slugify(name)}`,
-        name,
-        category: "paints",
-        brandId,
-        brandName: brandNames.get(brandId),
-        paintType: typeId,
-        paintTypeName: paintTypeNames.get(typeId),
-        setupRequired: true,
-        ...(brandId === "crown-paints-kenya" ? crownPaintAssets[name] : {}),
-      })),
+      productNames.map((name, index) => {
+        const asset = brandId === "crown-paints-kenya" ? crownPaintAssets[name] : undefined;
+        const basePrice = paintPrices[typeId] || 3500;
+        const price = basePrice + ((index * 230 + brandId.length * 17) % 800);
+
+        return {
+          id: `house-paint-${brandId}-${typeId}-${slugify(name)}`,
+          name,
+          category: "paints",
+          brandId,
+          brandName: brandNames.get(brandId),
+          paintType: typeId,
+          paintTypeName: paintTypeNames.get(typeId),
+          packSize: asset?.packSize || "20L",
+          price: `KSh ${price.toLocaleString("en-KE")}`,
+          stockStatus: "In Stock",
+          colors: [],
+          ...(asset ? { image: asset.image } : {}),
+        };
+      }),
     ),
   );

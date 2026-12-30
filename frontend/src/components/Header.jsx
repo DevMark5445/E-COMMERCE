@@ -103,19 +103,24 @@ export default function Header({ wishlistCount = 0 }) {
             {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
               const count = badge ? counts[badge] : 0;
               const menuId = `header-menu-${label.toLowerCase()}`;
+              const hasDropdown = label === "Shop" || label === "Account";
               return (
                 <div
                   key={to}
                   className="relative"
-                  onMouseEnter={() => setOpenMenu(label)}
-                  onMouseLeave={() => setOpenMenu("")}
+                  onMouseEnter={() => {
+                    if (hasDropdown) setOpenMenu(label);
+                  }}
+                  onMouseLeave={() => {
+                    if (hasDropdown) setOpenMenu("");
+                  }}
                 >
                   <NavLink
                     to={to}
                     end={end}
-                    aria-haspopup="menu"
-                    aria-expanded={openMenu === label}
-                    aria-controls={menuId}
+                    aria-haspopup={hasDropdown ? "menu" : undefined}
+                    aria-expanded={hasDropdown ? openMenu === label : undefined}
+                    aria-controls={hasDropdown ? menuId : undefined}
                     aria-label={count ? `${label}, ${count} items` : label}
                     className={({ isActive }) =>
                       `group relative flex h-11 items-center justify-center gap-1 rounded-lg px-2 text-sm font-semibold transition-colors lg:px-3 ${
@@ -135,11 +140,13 @@ export default function Header({ wishlistCount = 0 }) {
                           <Badge count={count} />
                         </span>
                         <span className="hidden lg:inline">{label}</span>
-                        <ChevronDown aria-hidden="true" className="hidden h-3.5 w-3.5 lg:block" />
+                        {hasDropdown && (
+                          <ChevronDown aria-hidden="true" className="hidden h-3.5 w-3.5 lg:block" />
+                        )}
                       </>
                     )}
                   </NavLink>
-                  {openMenu === label && (
+                  {hasDropdown && openMenu === label && (
                     <HeaderMenu
                       id={menuId}
                       label={label}
@@ -158,6 +165,7 @@ export default function Header({ wishlistCount = 0 }) {
           <ul className="grid grid-cols-5">
             {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
               const count = badge ? counts[badge] : 0;
+              const hasDropdown = label === "Shop" || label === "Account";
               return (
                 <li key={to} className="relative">
                   <div className="relative">
@@ -186,17 +194,19 @@ export default function Header({ wishlistCount = 0 }) {
                         </>
                       )}
                     </NavLink>
-                    <button
-                      type="button"
-                      aria-label={`Open ${label} menu`}
-                      aria-expanded={openMenu === label}
-                      onClick={() => setOpenMenu((current) => (current === label ? "" : label))}
-                      className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full text-[#071a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
-                    >
-                      <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 ${openMenu === label ? "rotate-180" : ""}`} />
-                    </button>
+                    {hasDropdown && (
+                      <button
+                        type="button"
+                        aria-label={`Open ${label} menu`}
+                        aria-expanded={openMenu === label}
+                        onClick={() => setOpenMenu((current) => (current === label ? "" : label))}
+                        className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full text-[#071a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
+                      >
+                        <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 ${openMenu === label ? "rotate-180" : ""}`} />
+                      </button>
+                    )}
                   </div>
-                  {openMenu === label && (
+                  {hasDropdown && openMenu === label && (
                     <div className="fixed inset-x-2 top-[128px] z-[100] max-h-[55vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-2xl">
                       <button
                         type="button"
@@ -247,7 +257,7 @@ function HeaderMenu({ id, label, to, onNavigate, mobile = false }) {
       className={
         mobile
           ? "w-full rounded-lg bg-white p-2"
-          : "absolute left-0 top-full z-[100] w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-2xl"
+          : "absolute right-0 top-full z-[100] w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-2xl"
       }
     >
       {links.map((link) => (
@@ -336,7 +346,7 @@ function ShopMegaMenu({ id, onNavigate, mobile = false }) {
     <div
       id={id}
       role="menu"
-      className="absolute left-0 top-full z-[100] grid max-h-[70vh] w-[820px] grid-cols-[220px_240px_minmax(280px,1fr)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl"
+      className="absolute right-0 top-full z-[100] grid max-h-[70vh] w-[calc(100vw-2rem)] max-w-[820px] grid-cols-[180px_200px_minmax(0,1fr)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl lg:grid-cols-[220px_240px_minmax(280px,1fr)]"
     >
       <nav aria-label="Shop categories" className="border-r border-slate-200 bg-slate-50 p-2">
         <Link
