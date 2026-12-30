@@ -238,11 +238,75 @@ const crownPaintAssets = {
   },
 };
 
+const plasconPaintAssets = {
+  "Budget Emulsion": {
+    image: "/images/house-paints/plascon-budget-emulsion.jpeg",
+    packSize: "4L",
+  },
+  "Budget Gloss": {
+    image: "/images/house-paints/plascon-budget-gloss.jpeg",
+    packSize: "4L",
+  },
+  "Woodcare Exterior": {
+    image: "/images/house-paints/plascon-woodcare-exterior.jpeg",
+    packSize: "5L",
+  },
+  "Archi-texture Graffiato": {
+    image: "/images/house-paints/plascon-graffianite.jpeg",
+    packSize: "20L",
+  },
+  "Super Gloss": {
+    image: "/images/house-paints/plascon-super-gloss-enamel.jpeg",
+    packSize: "20L",
+  },
+  "Roof Paint": {
+    image: "/images/house-paints/plascon-roof-paint.jpeg",
+    packSize: "20L",
+  },
+  "Vinyl Matt": {
+    image: "/images/house-paints/plascon-vinyl-matt.jpeg",
+    packSize: "4L",
+  },
+  "Vinyl Silk": {
+    image: "/images/house-paints/plascon-vinyl-silk.jpeg",
+    packSize: "4L",
+  },
+  "Wall Cover": {
+    image: "/images/house-paints/plascon-wall-cover.jpeg",
+    packSize: "20L",
+  },
+  "Woodcare Interior": {
+    image: "/images/house-paints/plascon-woodcare-interior.jpeg",
+    packSize: "5L",
+  },
+  "WallTex": {
+    image: "/images/house-paints/plascon-walltex.jpeg",
+    packSize: "20L",
+  },
+  "WeatherGuard": {
+    image: "/images/house-paints/plascon-weatherguard.jpeg",
+    packSize: "4L",
+  },
+  "Universal Undercoat": {
+    image: "/images/house-paints/plascon-universal-undercoat.jpeg",
+    packSize: "4L",
+  },
+  "Acrylic Primer Sealer Undercoat": {
+    image: "/images/house-paints/plascon-primer-sealer-undercoat.jpeg",
+    packSize: "4L",
+  },
+};
+
 export const housePaintProducts = listings
   .flatMap(({ typeId, brands }) =>
     Object.entries(brands).flatMap(([brandId, productNames]) =>
       productNames.map((name, index) => {
-        const asset = brandId === "crown-paints-kenya" ? crownPaintAssets[name] : undefined;
+        const asset =
+          brandId === "crown-paints-kenya"
+            ? crownPaintAssets[name]
+            : brandId === "kansai-plascon-kenya"
+              ? plasconPaintAssets[name]
+              : undefined;
         const basePrice = paintPrices[typeId] || 3500;
         const price = basePrice + ((index * 230 + brandId.length * 17) % 800);
 
