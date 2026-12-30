@@ -192,13 +192,37 @@ function slugify(value) {
 }
 
 const crownPaintAssets = {
+  "Covermatt Emulsion": {
+    image: "/images/house-paints/crown-covermatt.png",
+    packSize: "20L",
+  },
+  "Covermatt +2 Emulsion": {
+    image: "/images/house-paints/crown-covermatt-plus-2.png",
+    packSize: "4L",
+  },
   "Vinyl Matt Luxury Emulsion": {
     image: "/images/house-paints/luxury-vinylmatt.png",
     packSize: "4L",
   },
+  "Economy Vesta Emulsion": {
+    image: "/images/house-paints/crown-vesta-emulsion.jpeg",
+    packSize: "20L",
+  },
+  "Jewel Vinyl Matt": {
+    image: "/images/house-paints/crown-jewel-vinyl-matt.jpeg",
+    packSize: "20L",
+  },
+  "Jewel Silk": {
+    image: "/images/house-paints/crown-jewel-silk.png",
+    packSize: "20L",
+  },
   "Silk Vinyl Emulsion": {
     image: "/images/house-paints/silk-vinyl-emulsion.png",
     packSize: "4L",
+  },
+  "Permaplast Emulsion": {
+    image: "/images/house-paints/crown-jewel-permaplast.jpeg",
+    packSize: "20L",
   },
   "Woodseal Polyurethane Varnish": {
     image: "/images/house-paints/polyurethane-woodseal-clear-varnish.png",
