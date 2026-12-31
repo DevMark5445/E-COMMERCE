@@ -309,6 +309,8 @@ export const housePaintProducts = listings
               : undefined;
         const basePrice = paintPrices[typeId] || 3500;
         const price = basePrice + ((index * 230 + brandId.length * 17) % 800);
+        const discount = 10 + ((index * 7 + brandId.length) % 21);
+        const oldPrice = Math.round(price / (1 - discount / 100));
 
         return {
           id: `house-paint-${brandId}-${typeId}-${slugify(name)}`,
@@ -320,6 +322,8 @@ export const housePaintProducts = listings
           paintTypeName: paintTypeNames.get(typeId),
           packSize: asset?.packSize || "20L",
           price: `KSh ${price.toLocaleString("en-KE")}`,
+          oldPrice: `KSh ${oldPrice.toLocaleString("en-KE")}`,
+          discount,
           stockStatus: "In Stock",
           colors: [],
           ...(asset ? { image: asset.image } : {}),

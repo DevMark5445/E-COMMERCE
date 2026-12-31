@@ -242,6 +242,8 @@ export const plumbingToolsProducts = plumbingToolSubcategories.flatMap((subcateg
     };
     const basePrice = subcategoryBasePrices[subcategory.id] || 1500;
     const price = basePrice + ((productIndex * 397 + 125) % 1800);
+    const discount = 10 + (productIndex % 21);
+    const oldPrice = Math.round(price / (1 - discount / 100));
     productIndex += 1;
 
     return {
@@ -250,6 +252,8 @@ export const plumbingToolsProducts = plumbingToolSubcategories.flatMap((subcateg
       category: "plumbing-tools",
       subcategory: subcategory.id,
       price: `KSh ${price.toLocaleString("en-KE")}`,
+      oldPrice: `KSh ${oldPrice.toLocaleString("en-KE")}`,
+      discount,
       stockStatus: "In Stock",
     };
   }),
