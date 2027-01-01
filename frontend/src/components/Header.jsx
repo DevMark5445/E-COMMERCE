@@ -52,13 +52,13 @@ export default function Header({ wishlistCount = 0 }) {
   return (
     <>
       <header className="sticky top-0 z-50 bg-white text-[#071a3a] shadow-[0_4px_20px_rgba(7,26,58,0.12)]">
-        <div className="mx-auto flex w-full items-center gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full items-center gap-1 px-2 py-1.5 sm:gap-3 sm:px-6 sm:py-2 lg:px-8">
           <button
             type="button"
             aria-label="Open main menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(true)}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
           >
             <Bars3Icon aria-hidden="true" className="h-7 w-7" />
           </button>
@@ -72,15 +72,15 @@ export default function Header({ wishlistCount = 0 }) {
               alt="Nguyas Hardware"
               width={180}
               height={70}
-              className="h-11 w-auto max-w-[150px] object-contain sm:h-12 sm:max-w-[180px]"
-              fallbackClassName="h-11 w-[150px] rounded-xl"
+              className="h-14 w-[175px] object-contain sm:h-16 sm:w-[230px]"
+              fallbackClassName="h-14 w-[175px] rounded-xl"
             />
           </NavLink>
 
           <NavLink
             to="/cart"
             aria-label={cartCount ? `Cart, ${cartCount} items` : "Cart"}
-            className="relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
+            className="relative ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
           >
             {({ isActive }) => (
               <>
@@ -95,7 +95,7 @@ export default function Header({ wishlistCount = 0 }) {
           <NavLink
             to="/account"
             aria-label="My Account"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
           >
             {({ isActive }) => (
               <UserIcon
@@ -195,7 +195,7 @@ export default function Header({ wishlistCount = 0 }) {
         <form
           role="search"
           onSubmit={handleSearch}
-          className="mx-3 mb-4 mt-1 flex items-center rounded-full border border-[#cbd5e1] bg-[#f1f5f9] p-1 px-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.08)] md:hidden"
+          className="mx-3 mb-2 mt-0.5 flex items-center rounded-full border border-[#cbd5e1] bg-[#f1f5f9] p-1 px-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.08)] md:hidden"
         >
           <label htmlFor="mobile-site-search" className="sr-only">
             Search products
@@ -241,8 +241,8 @@ export default function Header({ wishlistCount = 0 }) {
                   alt="Nguyas Hardware"
                   width={180}
                   height={70}
-                  className="h-12 w-auto max-w-[180px] object-contain"
-                  fallbackClassName="h-12 w-[180px] rounded-xl"
+                  className="h-24 w-[280px] object-contain"
+                  fallbackClassName="h-24 w-[280px] rounded-xl"
                 />
               </Link>
               <button

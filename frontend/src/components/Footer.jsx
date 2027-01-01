@@ -38,7 +38,7 @@ export default function Footer() {
               width={220}
               height={86}
               loading="lazy"
-              className="h-16 w-auto max-w-[220px] object-contain"
+              className="h-32 w-[340px] object-contain"
             />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
