@@ -90,16 +90,16 @@ export default function ProductDetails() {
           Back to category
         </Link>
 
-        <article className="mt-5 grid grid-cols-[minmax(0,1.75fr)_minmax(112px,.75fr)] gap-2 rounded-xl border border-[#e5e9f0] bg-white p-2 shadow-[0_2px_8px_rgba(7,26,58,.08)] sm:grid-cols-[minmax(0,1.8fr)_minmax(180px,.7fr)] sm:gap-4 sm:p-4 lg:grid-cols-[minmax(0,1fr)_320px] md:p-8">
-          <div className="grid grid-cols-[36%_64%] gap-1.5 sm:gap-4 md:grid-cols-[minmax(280px,.85fr)_minmax(0,1.15fr)]">
+        <article className="mt-5 block rounded-xl border border-[#e5e9f0] bg-white p-3 shadow-[0_2px_8px_rgba(7,26,58,.08)] sm:p-4 md:grid md:grid-cols-[minmax(0,1.8fr)_minmax(180px,.7fr)] md:gap-4 md:p-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="block md:grid md:grid-cols-[minmax(280px,.85fr)_minmax(0,1.15fr)] md:gap-4">
             <button type="button" onClick={() => setZoomed(true)} aria-label="Zoom product image" className="h-fit rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]">
               <SafeImage
                 src={product.image}
                 alt={product.name}
                 width={600}
                 height={480}
-                className="h-36 w-full cursor-zoom-in object-contain sm:h-52 md:h-72"
-                fallbackClassName="h-36 w-full rounded-lg sm:h-52 md:h-72"
+                className="h-64 w-full cursor-zoom-in object-contain sm:h-72 md:h-72"
+                fallbackClassName="h-64 w-full rounded-lg sm:h-72 md:h-72"
               />
             </button>
 
@@ -109,7 +109,7 @@ export default function ProductDetails() {
                 Product setup required
               </p>
             )}
-            <h1 className="mt-1 text-xs font-extrabold leading-4 text-[#071a3a] sm:mt-3 sm:text-xl sm:leading-7 md:text-2xl lg:text-3xl">
+            <h1 className="mt-4 text-lg font-extrabold leading-6 text-[#071a3a] sm:mt-3 sm:text-xl sm:leading-7 md:text-2xl lg:text-3xl">
               {product.name}
             </h1>
             <p className="mt-2 text-xs leading-5 text-slate-600 sm:text-sm">
@@ -120,7 +120,7 @@ export default function ProductDetails() {
                 ★ {Number(product.rating).toFixed(1)} ({product.reviews || 0} reviews)
               </p>
             )}
-            <dl className="mt-2 space-y-1 text-[9px] sm:mt-5 sm:space-y-3 sm:text-sm">
+            <dl className="mt-3 space-y-2 text-xs sm:mt-5 sm:space-y-3 sm:text-sm">
               <Detail label="Company / brand" value={product.brandName || "Not provided"} />
               <Detail label="Paint category" value={product.paintTypeName || "Not provided"} />
               <Detail label="Suitable surface" value={product.surface || "Not provided"} />
@@ -256,7 +256,7 @@ export default function ProductDetails() {
               type="button"
               onClick={handleAdd}
               disabled={!canAddToCart}
-              className="mt-3 flex min-h-10 w-full items-center justify-center gap-1.5 rounded-md bg-[#071a3a] px-2 py-2 text-xs font-bold text-white transition-colors hover:bg-[#f7941d] hover:text-[#071a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 sm:mt-4 sm:min-h-11 sm:px-4 sm:py-3 sm:text-sm"
+              className="mt-3 hidden min-h-10 w-full items-center justify-center gap-1.5 rounded-md bg-[#071a3a] px-2 py-2 text-xs font-bold text-white transition-colors hover:bg-[#f7941d] hover:text-[#071a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 sm:mt-4 sm:min-h-11 sm:px-4 sm:py-3 sm:text-sm md:flex"
             >
               {added ? (
                 <>
@@ -278,7 +278,7 @@ export default function ProductDetails() {
                 navigate("/cart");
               }}
               disabled={!canAddToCart}
-              className="mt-2 min-h-10 w-full rounded-md border border-[#f7941d] bg-[#fff7ed] px-2 py-2 text-xs font-bold text-[#071a3a] hover:bg-[#f7941d] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-11 sm:text-sm"
+              className="mt-2 hidden min-h-10 w-full rounded-md border border-[#f7941d] bg-[#fff7ed] px-2 py-2 text-xs font-bold text-[#071a3a] hover:bg-[#f7941d] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-11 sm:text-sm md:block"
             >
               Buy Now
             </button>
@@ -294,6 +294,28 @@ export default function ProductDetails() {
             onAreaChange={setSelectedArea}
           />
         </article>
+        <div className="fixed inset-x-0 bottom-0 z-[90] grid grid-cols-[1fr_1fr] gap-2 border-t border-slate-200 bg-white p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(7,26,58,.12)] md:hidden">
+          <button
+            type="button"
+            onClick={handleAdd}
+            disabled={!canAddToCart}
+            className="min-h-12 rounded-lg border border-[#071a3a] bg-white px-3 text-sm font-extrabold text-[#071a3a] disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400"
+          >
+            {added ? "Added" : "Add to Cart"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (!canAddToCart) return;
+              handleAdd();
+              navigate("/cart");
+            }}
+            disabled={!canAddToCart}
+            className="min-h-12 rounded-lg bg-[#071a3a] px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:bg-slate-300"
+          >
+            Buy Now
+          </button>
+        </div>
         {zoomed && (
           <div role="dialog" aria-modal="true" aria-label="Product image zoom" onClick={() => setZoomed(false)} className="fixed inset-0 z-[200] grid place-items-center bg-black/75 p-6">
             <button type="button" aria-label="Close zoom" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white text-xl font-bold">×</button>
