@@ -7,7 +7,7 @@ export default function HeroBanner() {
   const slide = heroSlides[0];
 
   return (
-    <section aria-label="Featured offers" className="relative h-[300px] w-full overflow-hidden bg-white shadow-[0_8px_24px_rgba(7,26,58,.18)] sm:h-[340px] lg:h-[380px]">
+    <section aria-label="Featured offers" className="relative mx-3 h-[300px] w-[calc(100%-1.5rem)] overflow-hidden rounded-xl bg-white shadow-[0_8px_24px_rgba(7,26,58,.18)] sm:mx-0 sm:h-[340px] sm:w-full lg:h-[380px]">
       <SafeImage
         src="/images/hero/pic1.jpg"
         alt="Paint, drill, hard hat and cement products at a construction site"

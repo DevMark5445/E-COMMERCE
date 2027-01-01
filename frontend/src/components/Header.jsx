@@ -100,6 +100,18 @@ export default function Header({ wishlistCount = 0 }) {
               </>
             )}
           </NavLink>
+          <NavLink
+            to="/account"
+            aria-label="My Account"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
+          >
+            {({ isActive }) => (
+              <UserIcon
+                aria-hidden="true"
+                className={`h-6 w-6 ${isActive ? "nav-icon-pop" : ""}`}
+              />
+            )}
+          </NavLink>
 
           <form
             role="search"
@@ -191,7 +203,7 @@ export default function Header({ wishlistCount = 0 }) {
         <form
           role="search"
           onSubmit={handleSearch}
-          className="mx-3 mb-3 flex items-center rounded-full border border-[#cbd5e1] bg-[#f1f5f9] p-1 shadow-[0_2px_8px_rgba(15,23,42,0.08)] md:hidden"
+          className="mx-3 mb-4 mt-1 flex items-center rounded-full border border-[#cbd5e1] bg-[#f1f5f9] p-1 px-1.5 shadow-[0_2px_8px_rgba(15,23,42,0.08)] md:hidden"
         >
           <label htmlFor="mobile-site-search" className="sr-only">
             Search products
