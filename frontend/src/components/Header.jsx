@@ -69,20 +69,12 @@ export default function Header({ wishlistCount = 0 }) {
           >
             <SafeImage
               src="/images/branding/logo.png"
-              alt="BuildRight Hardware"
-              width={48}
-              height={48}
-              className="h-10 w-10 object-contain"
-              fallbackClassName="h-10 w-10 rounded-xl"
+              alt="Nguyas Hardware"
+              width={180}
+              height={70}
+              className="h-11 w-auto max-w-[150px] object-contain sm:h-12 sm:max-w-[180px]"
+              fallbackClassName="h-11 w-[150px] rounded-xl"
             />
-            <span className="block shrink-0 whitespace-nowrap leading-tight">
-              <span className="block text-[11px] font-extrabold tracking-tight text-[#071a3a] sm:text-base lg:text-lg">
-                NGUYA'S
-              </span>
-              <span className="block text-[9px] font-bold text-[#f7941d] sm:text-xs lg:text-sm">
-                Hardware
-              </span>
-            </span>
           </NavLink>
 
           <NavLink
@@ -242,9 +234,16 @@ export default function Header({ wishlistCount = 0 }) {
               <Link
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-lg font-extrabold text-[#071a3a]"
+                className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
               >
-                NGUYA'S <span className="text-[#f7941d]">Hardware</span>
+                <SafeImage
+                  src="/images/branding/logo.png"
+                  alt="Nguyas Hardware"
+                  width={180}
+                  height={70}
+                  className="h-12 w-auto max-w-[180px] object-contain"
+                  fallbackClassName="h-12 w-[180px] rounded-xl"
+                />
               </Link>
               <button
                 type="button"

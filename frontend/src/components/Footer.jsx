@@ -32,13 +32,14 @@ export default function Footer() {
             to="/"
             className="inline-flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
           >
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#f7941d] text-[#071a3a]">
-              <span className="text-xl font-black">NG</span>
-            </span>
-            <span className="leading-tight">
-              <span className="block text-xl font-extrabold text-white">NGUYA'S</span>
-              <span className="block text-sm font-bold text-[#f7941d]">Hardware</span>
-            </span>
+            <img
+              src="/images/branding/logo.png"
+              alt="Nguyas Hardware"
+              width={220}
+              height={86}
+              loading="lazy"
+              className="h-16 w-auto max-w-[220px] object-contain"
+            />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
             Quality building materials, tools, and hardware delivered across the
