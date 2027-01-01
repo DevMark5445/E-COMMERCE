@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import {
+  Bars3Icon,
   HomeIcon,
   MagnifyingGlassIcon,
   ShoppingBagIcon,
   ShoppingCartIcon,
   UserIcon,
+  XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { useCart } from "../context/CartContext";
 import SafeImage from "./SafeImage";
@@ -36,6 +38,7 @@ function Badge({ count }) {
 export default function Header({ wishlistCount = 0 }) {
   const [search, setSearch] = useState("");
   const [openMenu, setOpenMenu] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const { count: cartCount } = useCart();
   const counts = { cart: cartCount, wishlist: wishlistCount };
@@ -50,6 +53,16 @@ export default function Header({ wishlistCount = 0 }) {
     <>
       <header className="sticky top-0 z-50 bg-white text-[#071a3a] shadow-[0_4px_20px_rgba(7,26,58,0.12)]">
         <div className="mx-auto flex w-full items-center gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
+          <button
+            type="button"
+            aria-label="Open main menu"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(true)}
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
+          >
+            <Bars3Icon aria-hidden="true" className="h-7 w-7" />
+          </button>
+
           <NavLink
             to="/"
             className="flex shrink-0 items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
@@ -228,6 +241,88 @@ export default function Header({ wishlistCount = 0 }) {
           </ul>
         </nav>
       </header>
+
+      {mobileMenuOpen && (
+        <div className="md:hidden">
+          <button
+            type="button"
+            aria-label="Close main menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 z-[110] bg-slate-950/45"
+          />
+          <aside
+            aria-label="Main menu"
+            className="fixed inset-y-0 left-0 z-[120] w-[min(86vw,360px)] overflow-y-auto bg-white shadow-2xl"
+          >
+            <div className="sticky top-0 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
+              <Link
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-lg font-extrabold text-[#071a3a]"
+              >
+                NGUYA'S <span className="text-[#f7941d]">Hardware</span>
+              </Link>
+              <button
+                type="button"
+                aria-label="Close main menu"
+                onClick={() => setMobileMenuOpen(false)}
+                className="grid h-10 w-10 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
+              >
+                <XMarkIcon aria-hidden="true" className="h-6 w-6" />
+              </button>
+            </div>
+
+            <nav className="p-3">
+              <Link
+                to="/account"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mb-3 flex min-h-12 items-center gap-3 rounded-lg bg-[#071a3a] px-4 font-bold text-white"
+              >
+                <UserIcon aria-hidden="true" className="h-5 w-5 text-[#f7941d]" />
+                My Account
+              </Link>
+
+              <ul className="space-y-1">
+                <li>
+                  <Link
+                    to="/shop"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block rounded-lg px-4 py-3 text-sm font-extrabold text-[#071a3a] hover:bg-[#fff7ed]"
+                  >
+                    All Products
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/wishlist"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block rounded-lg px-4 py-3 text-sm font-semibold text-[#071a3a] hover:bg-slate-100"
+                  >
+                    Wishlist
+                  </Link>
+                </li>
+              </ul>
+
+              <p className="mt-4 px-4 pb-2 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                Product Categories
+              </p>
+              <ul className="border-t border-slate-200">
+                {categories.map((category) => (
+                  <li key={category.id} className="border-b border-slate-100">
+                    <Link
+                      to={`/shop/${encodeURIComponent(category.id)}`}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block px-4 py-3 text-sm font-semibold text-[#071a3a] hover:bg-[#fff7ed] hover:text-[#9a3412]"
+                    >
+                      {category.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+        </div>
+      )}
 
     </>
   );
