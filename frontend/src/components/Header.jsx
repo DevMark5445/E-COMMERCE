@@ -85,10 +85,26 @@ export default function Header({ wishlistCount = 0 }) {
             </span>
           </NavLink>
 
+          <NavLink
+            to="/cart"
+            aria-label={cartCount ? `Cart, ${cartCount} items` : "Cart"}
+            className="relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-lg text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d] md:hidden"
+          >
+            {({ isActive }) => (
+              <>
+                <ShoppingCartIcon
+                  aria-hidden="true"
+                  className={`h-6 w-6 ${isActive ? "nav-icon-pop" : ""}`}
+                />
+                <Badge count={cartCount} />
+              </>
+            )}
+          </NavLink>
+
           <form
             role="search"
             onSubmit={handleSearch}
-            className="mx-auto flex min-w-0 flex-1 items-center rounded-full border border-[#cbd5e1] bg-[#f1f5f9] p-1 shadow-[0_2px_8px_rgba(15,23,42,0.12)] lg:max-w-xl"
+            className="mx-auto hidden min-w-0 flex-1 items-center rounded-full border border-[#cbd5e1] bg-[#f1f5f9] p-1 shadow-[0_2px_8px_rgba(15,23,42,0.12)] md:flex lg:max-w-xl"
           >
             <label htmlFor="site-search" className="sr-only">
               Search products
@@ -172,74 +188,30 @@ export default function Header({ wishlistCount = 0 }) {
 
         </div>
 
-        <nav aria-label="Mobile quick links" className="border-t border-[#071a3a]/10 md:hidden">
-          <ul className="grid grid-cols-5">
-            {NAV_ITEMS.map(({ to, label, icon: Icon, end, badge }) => {
-              const count = badge ? counts[badge] : 0;
-              const hasDropdown = label === "Shop" || label === "Account";
-              return (
-                <li key={to} className="relative">
-                  <div className="relative">
-                    <NavLink
-                      to={to}
-                      end={end}
-                      aria-label={count ? `${label}, ${count} items` : label}
-                      className={({ isActive }) =>
-                        `group flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[10px] font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f7941d] ${
-                          isActive
-                            ? "bg-[#f7941d]/10 text-[#f7941d]"
-                            : "text-[#071a3a] hover:bg-[#071a3a]/5 hover:text-[#f7941d]"
-                        }`
-                      }
-                    >
-                      {({ isActive }) => (
-                        <>
-                          <span className="relative">
-                            <Icon
-                              aria-hidden="true"
-                              className={`h-5 w-5 ${isActive ? "nav-icon-pop" : ""}`}
-                            />
-                            <Badge count={count} />
-                          </span>
-                          <span>{label}</span>
-                        </>
-                      )}
-                    </NavLink>
-                    {hasDropdown && (
-                      <button
-                        type="button"
-                        aria-label={`Open ${label} menu`}
-                        aria-expanded={openMenu === label}
-                        onClick={() => setOpenMenu((current) => (current === label ? "" : label))}
-                        className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full text-[#071a3a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
-                      >
-                        <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 ${openMenu === label ? "rotate-180" : ""}`} />
-                      </button>
-                    )}
-                  </div>
-                  {hasDropdown && openMenu === label && (
-                    <div className="fixed inset-x-2 top-[128px] z-[100] max-h-[55vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-2xl">
-                      <button
-                        type="button"
-                        onClick={() => setOpenMenu("")}
-                        className="mb-1 ml-auto block rounded-md px-3 py-1.5 text-sm font-bold text-[#071a3a] hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]"
-                      >
-                        Close
-                      </button>
-                      <HeaderMenu
-                        id={`mobile-header-menu-${label.toLowerCase()}`}
-                        label={label}
-                        to={to}
-                        onNavigate={() => setOpenMenu("")}
-                        mobile
-                      />
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <form
+          role="search"
+          onSubmit={handleSearch}
+          className="mx-3 mb-3 flex items-center rounded-full border border-[#cbd5e1] bg-[#f1f5f9] p-1 shadow-[0_2px_8px_rgba(15,23,42,0.08)] md:hidden"
+        >
+          <label htmlFor="mobile-site-search" className="sr-only">
+            Search products
+          </label>
+          <input
+            id="mobile-site-search"
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search for products..."
+            className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm font-medium text-slate-900 outline-none placeholder:text-slate-500"
+          />
+          <button
+            type="submit"
+            aria-label="Search"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f7941d] text-[#071a3a] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#071a3a]"
+          >
+            <MagnifyingGlassIcon aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </form>
       </header>
 
       {mobileMenuOpen && (
