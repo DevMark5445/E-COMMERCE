@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import {
-  HeartIcon,
   HomeIcon,
   MagnifyingGlassIcon,
   ShoppingBagIcon,
@@ -17,7 +16,6 @@ const NAV_ITEMS = [
   { to: "/", label: "Home", icon: HomeIcon, end: true },
   { to: "/shop", label: "Shop", icon: ShoppingBagIcon },
   { to: "/cart", label: "Cart", icon: ShoppingCartIcon, badge: "cart" },
-  { to: "/wishlist", label: "Wishlist", icon: HeartIcon, badge: "wishlist" },
   { to: "/account", label: "Account", icon: UserIcon },
 ];
 
@@ -238,6 +236,39 @@ export default function Header({ wishlistCount = 0 }) {
 function HeaderMenu({ id, label, to, onNavigate, mobile = false }) {
   if (label === "Shop") {
     return <ShopMegaMenu id={id} onNavigate={onNavigate} mobile={mobile} />;
+  }
+
+  if (label === "Account") {
+    const accountLinks = [
+      { to: "/signin", label: "Sign In" },
+      { to: "/account", label: "My Account" },
+      { to: "/orders", label: "Orders" },
+      { to: "/wishlist", label: "Wishlist" },
+    ];
+
+    return (
+      <div
+        id={id}
+        role="menu"
+        className={
+          mobile
+            ? "w-full rounded-lg bg-white p-2"
+            : "absolute right-0 top-full z-[100] w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-2xl"
+        }
+      >
+        {accountLinks.map((link) => (
+          <Link
+            key={link.to}
+            role="menuitem"
+            to={link.to}
+            onClick={onNavigate}
+            className="block rounded-md px-3 py-2 text-sm font-semibold text-[#071a3a] hover:bg-[#fff7ed] hover:text-[#9a3412]"
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
+    );
   }
 
   const links =

@@ -1,9 +1,11 @@
-import { useState } from "react";
-import { Check, MapPin, RotateCcw, ShieldCheck, ShoppingCart, Store, Truck } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Check, Heart, MapPin, RotateCcw, ShieldCheck, ShoppingCart, Store, Truck } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import SafeImage from "../components/SafeImage";
 import { useCart } from "../context/CartContext";
-import { catalogProducts } from "../data/catalog";
+import { getCatalogProducts } from "../data/catalog";
+import { useWishlist } from "../context/WishlistContext";
+import ProductCard from "../components/ProductCard";
 
 function getCategoryPath(product) {
   if (product.category === "paints" && product.brandId) {
@@ -17,8 +19,13 @@ function getCategoryPath(product) {
 
 export default function ProductDetails() {
   const { productId } = useParams();
+  const navigate = useNavigate();
+  const catalogProducts = getCatalogProducts();
   const product = catalogProducts.find((item) => item.id === productId);
   const { addItem } = useCart();
+  const { ids: wishlistIds, toggle: toggleWishlist } = useWishlist();
+  const [quantity, setQuantity] = useState(1);
+  const [zoomed, setZoomed] = useState(false);
   const packSizes = product?.packSizes || (product?.packSize ? [product.packSize] : []);
   const [selectedPackSize, setSelectedPackSize] = useState(packSizes[0] || "");
   const [selectedColor, setSelectedColor] = useState("");
@@ -38,6 +45,17 @@ export default function ProductDetails() {
     !isOutOfStock &&
     (!product?.category || product.category !== "paints" || Boolean(selectedColor || customColor.trim()));
 
+  useEffect(() => {
+    if (!product) return;
+    try {
+      const stored = JSON.parse(window.localStorage.getItem("nguyas-recently-viewed") || "[]");
+      const next = [product.id, ...stored.filter((id) => id !== product.id)].slice(0, 8);
+      window.localStorage.setItem("nguyas-recently-viewed", JSON.stringify(next));
+    } catch {
+      window.localStorage.setItem("nguyas-recently-viewed", JSON.stringify([product.id]));
+    }
+  }, [product]);
+
   if (!product) {
     return (
       <main className="min-h-screen bg-[#f4f6fa] px-4 py-16 text-center">
@@ -56,6 +74,7 @@ export default function ProductDetails() {
     addItem(product, selectedPackSize || undefined, {
       color: selectedColor || customColor.trim(),
       colorCode: "",
+      quantity,
     });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 900);
@@ -73,14 +92,16 @@ export default function ProductDetails() {
 
         <article className="mt-5 grid grid-cols-[minmax(0,1.75fr)_minmax(112px,.75fr)] gap-2 rounded-xl border border-[#e5e9f0] bg-white p-2 shadow-[0_2px_8px_rgba(7,26,58,.08)] sm:grid-cols-[minmax(0,1.8fr)_minmax(180px,.7fr)] sm:gap-4 sm:p-4 lg:grid-cols-[minmax(0,1fr)_320px] md:p-8">
           <div className="grid grid-cols-[36%_64%] gap-1.5 sm:gap-4 md:grid-cols-[minmax(280px,.85fr)_minmax(0,1.15fr)]">
-            <SafeImage
-              src={product.image}
-              alt={product.name}
-              width={600}
-              height={480}
-              className="h-36 w-full object-contain sm:h-52 md:h-72"
-              fallbackClassName="h-36 w-full rounded-lg sm:h-52 md:h-72"
-            />
+            <button type="button" onClick={() => setZoomed(true)} aria-label="Zoom product image" className="h-fit rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f7941d]">
+              <SafeImage
+                src={product.image}
+                alt={product.name}
+                width={600}
+                height={480}
+                className="h-36 w-full cursor-zoom-in object-contain sm:h-52 md:h-72"
+                fallbackClassName="h-36 w-full rounded-lg sm:h-52 md:h-72"
+              />
+            </button>
 
             <div className="min-w-0">
             {product.setupRequired && (
@@ -91,6 +112,14 @@ export default function ProductDetails() {
             <h1 className="mt-1 text-xs font-extrabold leading-4 text-[#071a3a] sm:mt-3 sm:text-xl sm:leading-7 md:text-2xl lg:text-3xl">
               {product.name}
             </h1>
+            <p className="mt-2 text-xs leading-5 text-slate-600 sm:text-sm">
+              {product.description || "Product details should be confirmed with the seller before purchase."}
+            </p>
+            {Number(product.rating) > 0 && (
+              <p className="mt-2 text-xs font-bold text-amber-700 sm:text-sm">
+                ★ {Number(product.rating).toFixed(1)} ({product.reviews || 0} reviews)
+              </p>
+            )}
             <dl className="mt-2 space-y-1 text-[9px] sm:mt-5 sm:space-y-3 sm:text-sm">
               <Detail label="Company / brand" value={product.brandName || "Not provided"} />
               <Detail label="Paint category" value={product.paintTypeName || "Not provided"} />
@@ -103,6 +132,20 @@ export default function ProductDetails() {
               <Detail label="Price" value={selectedPrice || "Not provided"} />
               <Detail label="Stock status" value={product.stockStatus || "Not provided"} />
             </dl>
+            {product.specifications?.length > 0 && (
+              <section className="mt-3 rounded-lg border border-slate-200 p-2 sm:mt-5 sm:p-3" aria-label="Product specifications">
+                <h2 className="text-xs font-extrabold text-[#071a3a] sm:text-sm">Specifications</h2>
+                <dl className="mt-2 space-y-1 text-[9px] sm:text-xs">
+                  {product.specifications.map((specification) => (
+                    <Detail
+                      key={`${specification.label}-${specification.value}`}
+                      label={specification.label}
+                      value={specification.value}
+                    />
+                  ))}
+                </dl>
+              </section>
+            )}
 
             {product.setupRequired && (
               <p className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
@@ -195,6 +238,20 @@ export default function ProductDetails() {
             <p className="mt-3 text-base font-extrabold text-[#d32f2f] sm:mt-5 sm:text-2xl">
               {selectedPrice || "Price not provided"}
             </p>
+            <div className="mt-3 flex items-center gap-2">
+              <span className="text-xs font-bold text-slate-700">Quantity</span>
+              <button type="button" onClick={() => setQuantity((value) => Math.max(1, value - 1))} className="grid h-9 w-9 place-items-center rounded-md border border-slate-300 font-bold">−</button>
+              <span className="min-w-6 text-center text-sm font-bold">{quantity}</span>
+              <button type="button" onClick={() => setQuantity((value) => value + 1)} className="grid h-9 w-9 place-items-center rounded-md border border-slate-300 font-bold">+</button>
+            </div>
+            <button
+              type="button"
+              onClick={() => toggleWishlist(product.id)}
+              className={`mt-2 flex min-h-9 w-full items-center justify-center gap-2 rounded-md border text-xs font-bold ${wishlistIds.includes(product.id) ? "border-red-300 bg-red-50 text-red-700" : "border-slate-300 text-[#071a3a]"}`}
+            >
+              <Heart aria-hidden="true" className="h-4 w-4" fill={wishlistIds.includes(product.id) ? "currentColor" : "none"} />
+              {wishlistIds.includes(product.id) ? "Saved to Wishlist" : "Add to Wishlist"}
+            </button>
             <button
               type="button"
               onClick={handleAdd}
@@ -213,6 +270,18 @@ export default function ProductDetails() {
                 </>
               )}
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (!canAddToCart) return;
+                handleAdd();
+                navigate("/cart");
+              }}
+              disabled={!canAddToCart}
+              className="mt-2 min-h-10 w-full rounded-md border border-[#f7941d] bg-[#fff7ed] px-2 py-2 text-xs font-bold text-[#071a3a] hover:bg-[#f7941d] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-11 sm:text-sm"
+            >
+              Buy Now
+            </button>
             </div>
           </div>
           <DeliverySidebar
@@ -225,6 +294,13 @@ export default function ProductDetails() {
             onAreaChange={setSelectedArea}
           />
         </article>
+        {zoomed && (
+          <div role="dialog" aria-modal="true" aria-label="Product image zoom" onClick={() => setZoomed(false)} className="fixed inset-0 z-[200] grid place-items-center bg-black/75 p-6">
+            <button type="button" aria-label="Close zoom" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white text-xl font-bold">×</button>
+            <img src={product.image} alt={product.name} className="max-h-[85vh] max-w-[90vw] object-contain" />
+          </div>
+        )}
+        <RelatedProducts product={product} catalogProducts={catalogProducts} />
       </div>
     </main>
   );
@@ -236,6 +312,43 @@ function Detail({ label, value }) {
       <dt className="truncate font-semibold text-slate-700 sm:whitespace-normal">{label}</dt>
       <dd className="line-clamp-2 text-slate-600">{value}</dd>
     </div>
+  );
+}
+
+function RelatedProducts({ product, catalogProducts }) {
+  let recentlyViewedIds = [];
+  try {
+    recentlyViewedIds = JSON.parse(window.localStorage.getItem("nguyas-recently-viewed") || "[]");
+  } catch {
+    recentlyViewedIds = [];
+  }
+
+  const related = catalogProducts
+    .filter((item) => item.id !== product.id && item.category === product.category)
+    .slice(0, 5);
+  const recentlyViewed = catalogProducts
+    .filter((item) => item.id !== product.id && recentlyViewedIds.includes(item.id))
+    .slice(0, 5);
+
+  return (
+    <>
+      {related.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-extrabold text-[#071a3a]">Related products</h2>
+          <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
+            {related.map((item) => <ProductCard key={item.id} product={item} />)}
+          </div>
+        </section>
+      )}
+      {recentlyViewed.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-extrabold text-[#071a3a]">Recently viewed</h2>
+          <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
+            {recentlyViewed.map((item) => <ProductCard key={item.id} product={item} />)}
+          </div>
+        </section>
+      )}
+    </>
   );
 }
 

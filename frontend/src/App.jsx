@@ -5,13 +5,17 @@ import Shop from './pages/Shop'
 import Cart from './pages/Cart'
 import ProductDetails from './pages/ProductDetails'
 import { CartProvider } from './context/CartContext'
+import { WishlistProvider } from './context/WishlistContext'
+import AdminProducts from './pages/AdminProducts'
+import Wishlist from './pages/Wishlist'
 import './App.css'
 
 const Router = window.location.protocol === 'file:' ? HashRouter : BrowserRouter
 
 const pages = [
-  { path: '/wishlist', title: 'Your Wishlist', description: 'Keep track of products you love.' },
   { path: '/account', title: 'Your Account', description: 'Manage your orders, profile, and preferences.' },
+  { path: '/signin', title: 'Sign In', description: 'Sign in to manage your account and orders.' },
+  { path: '/orders', title: 'Your Orders', description: 'View and track your recent orders.' },
 ]
 
 function Page({ title, description }) {
@@ -26,7 +30,8 @@ function Page({ title, description }) {
 function App() {
   return (
     <CartProvider>
-      <Router>
+      <WishlistProvider>
+        <Router>
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -36,6 +41,8 @@ function App() {
           <Route path="/shop/:categoryId/:subcategoryId/:typeId" element={<Shop />} />
           <Route path="/product/:productId" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/wishlist" element={<Wishlist />} />
           {pages.map(({ path, title, description }) => (
             <Route
               key={path}
@@ -45,7 +52,8 @@ function App() {
           ))}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Router>
+        </Router>
+      </WishlistProvider>
     </CartProvider>
   )
 }

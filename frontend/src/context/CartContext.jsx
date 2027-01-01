@@ -3,8 +3,19 @@ import { createContext, useContext, useMemo, useState } from "react";
 const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(() => {
+    try {
+      return JSON.parse(window.localStorage.getItem("nguyas-cart") || "[]");
+    } catch {
+      return [];
+    }
+  });
   const count = items.reduce((total, item) => total + item.quantity, 0);
+
+  function persist(next) {
+    setItems(next);
+    window.localStorage.setItem("nguyas-cart", JSON.stringify(next));
+  }
 
   function addItem(product, packSize, options = {}) {
     if (!product?.id || !product.price || product.setupRequired || product.priceIsPlaceholder) {
@@ -21,24 +32,29 @@ export function CartProvider({ children }) {
 
     const color = options.color || "";
     const colorCode = options.colorCode || "";
+    const quantity = Math.max(1, Math.floor(Number(options.quantity) || 1));
     const key = `${product.id}:${packSize || ""}:${color}:${colorCode}`;
     setItems((currentItems) => {
       const existing = currentItems.find((item) => item.key === key);
-      if (existing) {
-        return currentItems.map((item) =>
-          item.key === key ? { ...item, quantity: item.quantity + 1 } : item,
-        );
-      }
-
-      return [
-        ...currentItems,
-        { key, product, packSize, color, colorCode, quantity: 1 },
-      ];
+      const next = existing
+        ? currentItems.map((item) =>
+            item.key === key ? { ...item, quantity: item.quantity + quantity } : item,
+          )
+        : [
+            ...currentItems,
+            { key, product, packSize, color, colorCode, quantity },
+          ];
+      window.localStorage.setItem("nguyas-cart", JSON.stringify(next));
+      return next;
     });
   }
 
   function removeItem(key) {
-    setItems((currentItems) => currentItems.filter((item) => item.key !== key));
+    setItems((currentItems) => {
+      const next = currentItems.filter((item) => item.key !== key);
+      window.localStorage.setItem("nguyas-cart", JSON.stringify(next));
+      return next;
+    });
   }
 
   function updateQuantity(key, quantity) {
@@ -47,11 +63,13 @@ export function CartProvider({ children }) {
       removeItem(key);
       return;
     }
-    setItems((currentItems) =>
-      currentItems.map((item) =>
-        item.key === key ? { ...item, quantity: nextQuantity } : item,
-      ),
-    );
+    setItems((currentItems) => {
+      const next = currentItems
+        .map((item) => item.key === key ? { ...item, quantity: nextQuantity } : item)
+        .filter((item) => item.quantity >= 1);
+      window.localStorage.setItem("nguyas-cart", JSON.stringify(next));
+      return next;
+    });
   }
 
   const value = useMemo(

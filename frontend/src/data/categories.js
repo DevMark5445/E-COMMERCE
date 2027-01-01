@@ -1,5 +1,10 @@
-import { plumbingToolSubcategories } from "./plumbingTools";
 import { housePaintBrands } from "./housePaints";
+import { completeCategoryDefinitions } from "./completeCatalog";
+
+const customCategoryRecords =
+  typeof window !== "undefined"
+    ? JSON.parse(window.localStorage.getItem("nguyas-custom-categories") || "[]")
+    : [];
 
 export const categories = [
   {
@@ -8,40 +13,22 @@ export const categories = [
     image: "/images/categories/category_paints.jpg",
     subcategories: housePaintBrands,
   },
-  {
-    id: "cement",
-    name: "Cement & Building Materials",
-    image: "/images/categories/category_cement.jpg",
-  },
-  {
-    id: "power-tools",
-    name: "Power Tools",
-    image: "/images/categories/category_power_tools.jpg",
-  },
-  {
-    id: "plumbing",
-    name: "Plumbing Equipment",
-    image: "/images/categories/category_plumbing.jpg",
-  },
-  {
-    id: "plumbing-tools",
-    name: "Plumbing Tools",
-    image: "/images/categories/category_plumbing.jpg",
-    subcategories: plumbingToolSubcategories.map(({ id, name }) => ({ id, name })),
-  },
-  {
-    id: "electrical",
-    name: "Electrical Supplies",
-    image: "/images/categories/category_electrical.jpg",
-  },
-  {
-    id: "roofing",
-    name: "Roofing Materials",
-    image: "/images/categories/category_roofing.jpg",
-  },
-  {
-    id: "safety",
-    name: "Safety Equipment",
-    image: "/images/categories/category_safety.jpg",
-  },
+  ...completeCategoryDefinitions.map((category) => ({
+    id: category.id,
+    name: category.name,
+    image: category.image,
+    subcategories: [...new Set(category.products.map(([, subcategory]) => subcategory))]
+      .map((name) => ({
+        id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+        name,
+      })),
+  })),
+  ...(Array.isArray(customCategoryRecords)
+    ? customCategoryRecords.map((category) => ({
+        id: category.id,
+        name: category.name,
+        image: "/images/categories/category_power_tools.jpg",
+        subcategories: [],
+      }))
+    : []),
 ]
