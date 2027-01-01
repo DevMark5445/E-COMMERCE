@@ -5,7 +5,7 @@ export default function SectionHeader({ icon: Icon, title, to = "/shop", heading
   return (
     <div className="mb-4 flex items-center justify-between gap-4">
       <h2 id={headingId} className="flex items-center gap-2 text-xl font-bold text-[#071a3a]">
-        <Icon aria-hidden="true" className="h-6 w-6 text-[#f7941d]" />
+        {Icon && <Icon aria-hidden="true" className="h-6 w-6 text-[#f7941d]" />}
         {title}
       </h2>
       <Link
