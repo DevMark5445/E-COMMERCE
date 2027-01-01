@@ -171,7 +171,7 @@ const catalogueImage = (name, categoryId) => {
     .slice(0, 3)
     .map((word) => word[0])
     .join("")
-    .toUpper();
+    .toUpperCase();
   const palettes = {
     cement: ["#e9eef5", "#164a7a"],
     "power-tools": ["#edf5ff", "#145da0"],

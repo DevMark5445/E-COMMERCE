@@ -17,18 +17,12 @@ const emptyForm = {
 
 export default function AdminProducts() {
   const [form, setForm] = useState(emptyForm);
-  const [newCategory, setNewCategory] = useState("");
-  const [newBrand, setNewBrand] = useState("");
   const [editingId, setEditingId] = useState("");
   const [message, setMessage] = useState("");
   const [products, setProducts] = useState(() => getCatalogProducts());
   const customProducts = useMemo(
     () => JSON.parse(localStorage.getItem("nguyas-products") || "[]"),
     [editingId, message, products],
-  );
-  const customCategories = useMemo(
-    () => JSON.parse(localStorage.getItem("nguyas-custom-categories") || "[]"),
-    [message],
   );
 
   function saveCustom(next) {
@@ -107,13 +101,6 @@ export default function AdminProducts() {
     if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
     const next = customProducts.filter((item) => item.id !== product.id);
     saveCustom(next);
-    const deleted = JSON.parse(localStorage.getItem("nguyas-deleted-products") || "[]");
-    if (!deleted.includes(product.id)) {
-      localStorage.setItem(
-        "nguyas-deleted-products",
-        JSON.stringify([...deleted, product.id]),
-      );
-    }
     setProducts(getCatalogProducts());
     setMessage("Product deleted.");
   }
@@ -128,54 +115,6 @@ export default function AdminProducts() {
         <h1 className="text-3xl font-extrabold text-[#071a3a]">Product Administration</h1>
         {message && <p className="mt-3 rounded-md bg-blue-50 px-4 py-3 text-sm font-bold text-[#071a3a]">{message}</p>}
 
-        <section className="mt-6 grid gap-3 rounded-xl bg-white p-5 sm:grid-cols-2">
-          <div>
-            <label className="text-sm font-bold text-slate-700">
-              New category
-              <input value={newCategory} onChange={(event) => setNewCategory(event.target.value)} placeholder="e.g. Painting Accessories" className="mt-1 min-h-11 w-full rounded-md border border-slate-300 px-3" />
-            </label>
-            <button
-              type="button"
-              onClick={() => {
-                const name = newCategory.trim();
-                if (!name) return;
-                const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-                const stored = JSON.parse(localStorage.getItem("nguyas-custom-categories") || "[]");
-                if (!stored.some((item) => item.id === id)) {
-                  localStorage.setItem("nguyas-custom-categories", JSON.stringify([...stored, { id, name }]));
-                }
-                setNewCategory("");
-                setMessage("Category created. Reload the page to refresh category navigation.");
-              }}
-              className="mt-2 min-h-10 rounded-md bg-slate-800 px-4 text-sm font-bold text-white"
-            >
-              Create category
-            </button>
-          </div>
-          <div>
-            <label className="text-sm font-bold text-slate-700">
-              Manage brand
-              <input value={newBrand} onChange={(event) => setNewBrand(event.target.value)} placeholder="Brand name" className="mt-1 min-h-11 w-full rounded-md border border-slate-300 px-3" />
-            </label>
-            <button
-              type="button"
-              onClick={() => {
-                const name = newBrand.trim();
-                if (!name) return;
-                const stored = JSON.parse(localStorage.getItem("nguyas-brands") || "[]");
-                if (!stored.includes(name)) {
-                  localStorage.setItem("nguyas-brands", JSON.stringify([...stored, name]));
-                }
-                setNewBrand("");
-                setMessage("Brand saved for reuse in product forms.");
-              }}
-              className="mt-2 min-h-10 rounded-md bg-slate-800 px-4 text-sm font-bold text-white"
-            >
-              Save brand
-            </button>
-          </div>
-        </section>
-
         <form onSubmit={handleSubmit} className="mt-6 grid gap-4 rounded-xl bg-white p-5 shadow sm:grid-cols-2">
           <label className="text-sm font-bold text-slate-700">
             Product name *
@@ -189,7 +128,6 @@ export default function AdminProducts() {
             Category
             <select value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="mt-1 min-h-11 w-full rounded-md border border-slate-300 px-3">
               {completeCategoryDefinitions.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-              {customCategories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
             </select>
           </label>
           <label className="text-sm font-bold text-slate-700">
@@ -211,18 +149,6 @@ export default function AdminProducts() {
           <label className="text-sm font-bold text-slate-700">
             Image URL or uploaded path
             <input type="text" value={form.image} onChange={(event) => setForm({ ...form, image: event.target.value })} className="mt-1 min-h-11 w-full rounded-md border border-slate-300 px-3" />
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = () => setForm((current) => ({ ...current, image: String(reader.result || "") }));
-                reader.readAsDataURL(file);
-              }}
-              className="mt-2 block w-full text-xs"
-            />
           </label>
           <label className="text-sm font-bold text-slate-700 sm:col-span-2">
             Description
@@ -252,7 +178,7 @@ export default function AdminProducts() {
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-700"><tr><th className="p-3">Product</th><th className="p-3">Brand</th><th className="p-3">Price</th><th className="p-3">Stock</th><th className="p-3">Actions</th></tr></thead>
               <tbody>
-                {products.map((product) => (
+                {customProducts.map((product) => (
                   <tr key={product.id} className="border-t">
                     <td className="p-3 font-bold">{product.name}</td>
                     <td className="p-3">{product.brandName}</td>
