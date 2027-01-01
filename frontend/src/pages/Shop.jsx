@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import { categories } from "../data/categories";
@@ -7,9 +7,6 @@ import { getCatalogProducts } from "../data/catalog";
 export default function Shop() {
   const { categoryId = "", subcategoryId = "", typeId = "" } = useParams();
   const [searchParams] = useSearchParams();
-  const [brand, setBrand] = useState("");
-  const [sort, setSort] = useState("featured");
-  const [maxPrice, setMaxPrice] = useState("");
   const selectedCategory = categoryId || searchParams.get("category") || "";
   const searchQuery = searchParams.get("search") || "";
   const search = searchQuery.trim().toLowerCase();
@@ -39,19 +36,8 @@ export default function Shop() {
   );
 
   const catalogProducts = getCatalogProducts();
-  const brands = useMemo(
-    () =>
-      [...new Set(catalogProducts
-        .filter((product) => !selectedCategory || product.category === selectedCategory)
-        .map((product) => product.brandName)
-        .filter(Boolean))]
-        .sort(),
-    [selectedCategory],
-  );
   const filteredProducts = useMemo(
     () => {
-      const priceAmount = (product) =>
-        Number(String(product.price || "").replace(/[^\d.]/g, ""));
       const results = catalogProducts.filter((product) => {
         const matchesCategory = !selectedCategory || product.category === selectedCategory;
         const productGroupId =
@@ -78,20 +64,13 @@ export default function Shop() {
           productCategory?.name.toLowerCase().includes(search) ||
           productGroup?.name.toLowerCase().includes(search) ||
           productType?.name.toLowerCase().includes(search);
-        const matchesBrand = !brand || product.brandName === brand;
-        const matchesPrice = !maxPrice || priceAmount(product) <= Number(maxPrice);
-        return matchesCategory && matchesSubcategory && matchesType && matchesSearch && matchesBrand && matchesPrice;
+        return matchesCategory && matchesSubcategory && matchesType && matchesSearch;
       });
       return [...results].sort((a, b) => {
-        if (sort === "price-low") return priceAmount(a) - priceAmount(b);
-        if (sort === "price-high") return priceAmount(b) - priceAmount(a);
-        if (sort === "popularity") return (b.reviews || 0) - (a.reviews || 0);
-        if (sort === "new") return Number(b.newArrival) - Number(a.newArrival);
-        if (sort === "discount") return (b.discount || 0) - (a.discount || 0);
         return Number(b.featured) - Number(a.featured);
       });
     },
-    [brand, maxPrice, search, selectedCategory, subcategoryId, sort, typeId],
+    [search, selectedCategory, subcategoryId, typeId],
   );
 
   if (
@@ -157,57 +136,6 @@ export default function Shop() {
                 : "Choose a category to find the building supplies you need."}
           </p>
         </header>
-
-        <aside className="mb-5 grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:grid-cols-4" aria-label="Product filters">
-          <label className="text-xs font-bold text-slate-700">
-            Brand
-            <select
-              value={brand}
-              onChange={(event) => setBrand(event.target.value)}
-              className="mt-1 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm"
-            >
-              <option value="">All brands</option>
-              {brands.map((item) => <option key={item} value={item}>{item}</option>)}
-            </select>
-          </label>
-          <label className="text-xs font-bold text-slate-700">
-            Maximum price
-            <input
-              type="number"
-              min="0"
-              value={maxPrice}
-              onChange={(event) => setMaxPrice(event.target.value)}
-              placeholder="KSh"
-              className="mt-1 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm"
-            />
-          </label>
-          <label className="text-xs font-bold text-slate-700">
-            Sort
-            <select
-              value={sort}
-              onChange={(event) => setSort(event.target.value)}
-              className="mt-1 min-h-10 w-full rounded-md border border-slate-300 px-2 text-sm"
-            >
-              <option value="featured">Featured</option>
-              <option value="price-low">Price: Low to high</option>
-              <option value="price-high">Price: High to low</option>
-              <option value="popularity">Popularity</option>
-              <option value="new">New arrivals</option>
-              <option value="discount">Best discounts</option>
-            </select>
-          </label>
-          <button
-            type="button"
-            onClick={() => {
-              setBrand("");
-              setMaxPrice("");
-              setSort("featured");
-            }}
-            className="mt-auto min-h-10 rounded-md border border-slate-300 text-sm font-bold text-[#071a3a] hover:bg-slate-100"
-          >
-            Clear filters
-          </button>
-        </aside>
 
         <section aria-labelledby="shop-products-heading" className="mt-4">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
